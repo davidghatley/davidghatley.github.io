@@ -20,7 +20,7 @@
     {
       "slug": "lmr",
       "name": "lmr",
-      "result": "A research assistant that runs offline on a phone-sized model and cites its sources.",
+      "result": "A research assistant that runs offline on a phone-sized model and shows the paragraphs behind every answer.",
       "draft": true,
       "question": "Why is the apple associated with the Garden of Eden?",
       "packed": [259, 281, 246, 154, 37],
