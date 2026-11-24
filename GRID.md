@@ -22,7 +22,8 @@ Place text so `box top + offset` is a multiple of 4: either hang it from a known
 ## Home: the instrument panel (replaces the index rows on the home page, 2026-10-28)
 - `panel.py` renders it at build time from `content/panel.json`, `content/runlog.json` (aggregates of the anime pipeline run log), the tasty_tunez song data and the font list; `site.js home()` only runs it. Rows (below) still describe the old index styles.
 - Tiles sit on the page columns with the normal 16px gutter. Each tile's top rule (ink hairline, 2px accent on hover/focus) spans exactly its columns; a rule-coloured hairline runs down the middle of the gutter between side-by-side tiles; one ink hairline closes the panel.
-- 12 columns: anime pipeline 1-12 (clip 7 columns, run-log readout 5; its result line rides on the head line in Hoop 13/20), lmr 1-6 + tasty_tunez 7-12, type & design tools 1-6 + vaasf 7-12. 8 columns: anime 1-8 with the readout under the clip, then pairs of 4. 4 columns: tiles stack in order, each under 70% of an 844px viewport.
+- Seven tiles since 2026-11-24. 12 columns: 3060-recipes 1-12 (bars 7 columns, readout 5; its result line rides on the head line in Hoop 13/20), lmr 1-6 + tasty_tunez 7-12, anime pipeline 1-7 (run log under the clip) + selfheal 8-12, then the closing row, type & design tools 1-6 + vaasf 7-12. 8 columns: 3060-recipes, anime and selfheal across all 8, the pairs 4 + 4. 4 columns: tiles stack in order, each under 70% of an 844px viewport except anime (663px) and selfheal (654px).
+- The evidence strip (`content/evidence.json`, `panel.render_evidence`) sits between the panel and About on the About grid: label columns 1-2, rows from column 3.
 - Tile head: 48px (40 on phones); glyph 20px (4px cells), name Stem 7 32/40 (16/20 on phones), number Plex Mono 12. Readout labels Plex Mono 12/16 with 0.8px tracking; readout numbers Stem 7 48/48 and 32/40.
 
 ## Index rows

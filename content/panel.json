@@ -1,6 +1,34 @@
 {
-  "_about": "The home index: five instruments, in this order (David, 2026-10-28). build.py renders them into index.html; site.js only adds motion. Result lines marked draft are written from the project's body text and wait for David's sign-off.",
+  "_about": "The home index: seven instruments, in this order (engineer first, 2026-11-24). build.py renders them into index.html; site.js only adds motion. Result lines marked draft wait for David's sign-off.",
   "tiles": [
+    {
+      "slug": "3060-recipes",
+      "name": "3060-recipes",
+      "result": "Measured recipes for running models far larger than 12 GB on one RTX 3060. One is merged into another project's registry.",
+      "draft": true,
+      "focus": "flint"
+    },
+    {
+      "slug": "lmr",
+      "name": "lmr",
+      "result": "A research assistant that runs offline on a phone-sized model and shows the paragraphs behind every answer.",
+      "draft": true,
+      "question": "Why is the apple associated with the Garden of Eden?",
+      "packed": [
+        259,
+        281,
+        246,
+        154,
+        37
+      ],
+      "budget": 1000
+    },
+    {
+      "slug": "tasty_tunez",
+      "name": "tasty_tunez",
+      "result": "Songs from a text brief on your own GPU, each with a cover drawn from its notes. Public on GitHub, with a one-minute tour.",
+      "draft": false
+    },
     {
       "slug": "anime-pipeline",
       "name": "anime pipeline",
@@ -18,19 +46,51 @@
       }
     },
     {
-      "slug": "lmr",
-      "name": "lmr",
-      "result": "A research assistant that runs offline on a phone-sized model and shows the paragraphs behind every answer.",
+      "slug": "selfheal",
+      "name": "selfheal",
+      "result": "When does a hardcoded value earn a design token? Mined from the git history of 15 design systems, with the open verdicts left open.",
       "draft": true,
-      "question": "Why is the apple associated with the Garden of Eden?",
-      "packed": [259, 281, 246, 154, 37],
-      "budget": 1000
-    },
-    {
-      "slug": "tasty_tunez",
-      "name": "tasty_tunez",
-      "result": "Songs from a text brief on your own GPU, each with a cover drawn from its notes.",
-      "draft": false
+      "code": [
+        "padding: 48px;",
+        "typed by hand 14 times in 10 files, then",
+        "$spacing-3xl"
+      ],
+      "field": {
+        "total": 230,
+        "batch": 50,
+        "single": 23,
+        "systems": 15,
+        "_source": "selfheal share/claims.json: multi_resolved_clusters, multi_scale_event_positives, multi_positives"
+      },
+      "verdicts": [
+        [
+          "snap a stray value to its token",
+          "mostly solved"
+        ],
+        [
+          "values halfway between two tokens",
+          "solved, synthetic"
+        ],
+        [
+          "tell a slip from a future token",
+          "open"
+        ],
+        [
+          "add git history",
+          "open"
+        ]
+      ],
+      "stats": [
+        [
+          "84 / 103",
+          "off-scale fixes where the nearest token was the human's pick"
+        ],
+        [
+          "0.71",
+          "AUC on a design system the model never saw"
+        ]
+      ],
+      "_stats_source": "share/claims.json: multi_near_nearest_correct, multi_fixes_near, multi_heldout_snapshot; verdicts from the README table"
     },
     {
       "slug": "fonts",
@@ -46,12 +106,55 @@
       "result": "Designer for New Mexico's Vocal Artistry Art Song Festival since 2022: its printed programs, website and applications.",
       "draft": true,
       "rows": [
-        {"d": "FRI", "t": "10:00 AM", "e": "Vocal Artistry Division", "box": [5.5, 35.5, 26, 4]},
-        {"d": "FRI", "t": "7:30 PM", "e": "Opening Night Recital", "box": [5.5, 61.5, 26, 7.5]},
-        {"d": "SAT", "t": "7:30 PM", "e": "Closing Night Recital", "box": [33.5, 84, 31, 8]},
-        {"d": "SUN", "t": "2:00 PM", "e": "Final Awards Concert", "box": [66.5, 42, 28, 5]}
+        {
+          "d": "FRI",
+          "t": "10:00 AM",
+          "e": "Vocal Artistry Division",
+          "box": [
+            5.5,
+            35.5,
+            26,
+            4
+          ]
+        },
+        {
+          "d": "FRI",
+          "t": "7:30 PM",
+          "e": "Opening Night Recital",
+          "box": [
+            5.5,
+            61.5,
+            26,
+            7.5
+          ]
+        },
+        {
+          "d": "SAT",
+          "t": "7:30 PM",
+          "e": "Closing Night Recital",
+          "box": [
+            33.5,
+            84,
+            31,
+            8
+          ]
+        },
+        {
+          "d": "SUN",
+          "t": "2:00 PM",
+          "e": "Final Awards Concert",
+          "box": [
+            66.5,
+            42,
+            28,
+            5
+          ]
+        }
       ]
     }
   ],
-  "lab": {"href": "lab/", "text": "Lab: 6 tools in progress, 6 experiments"}
+  "lab": {
+    "href": "lab/",
+    "_text": "counted from lab/lab.json by panel.lab_text()"
+  }
 }

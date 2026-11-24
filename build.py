@@ -269,6 +269,17 @@ def lab_page(ps):
         o += [lab_card(it, by[it['slug']]) for it in items]
         o.append('</div></section>')
     o.append('</div>')
+    for key in ('research', 'progress'):
+        sec = d.get(key)
+        if not sec:
+            continue
+        o.append('<section class="lane lane--x" id="%s" aria-labelledby="h-%s"><div class="cat__head"><h2 class="cat__label" id="h-%s">%s</h2><span class="cat__n">%d</span></div>'
+                 % (key, key, key, esc(sec['title']), len(sec['items'])))
+        o.append('<p class="lane__note">%s</p><div class="xgrid">' % esc(sec['note']))
+        for it in sec['items']:
+            o.append('<article class="lc lc--x lc--n"><div class="lc__head">%s<h3 class="lc__t">%s</h3></div><p class="lc__what">%s</p><p class="lc__to"><span class="tag">%s</span></p></article>'
+                     % (svg_cells(it.get('glyph'), 5, 'glyph'), esc(it['title']), esc(it['what']), esc(it['state'])))
+        o.append('</div></section>')
     x = d['experiments']
     exps = [by[s] for s in x['slugs'] if s in by]
     o.append('<section class="lane lane--x" id="experiments" aria-labelledby="h-x"><div class="cat__head"><h2 class="cat__label" id="h-x">%s</h2><span class="cat__n">%d</span></div>'
@@ -425,6 +436,7 @@ def main():
     spec = importlib.util.spec_from_file_location('panel', ROOT / 'panel.py'); panel = importlib.util.module_from_spec(spec); spec.loader.exec_module(panel)
     write(ROOT / 'content' / 'runlog.json', panel.runlog_json(RUNLOG, ROOT / 'content' / 'runlog.json'))
     write(idx, between(idx.read_text(), 'work', panel.render(ROOT, ps)))
+    write(idx, between(idx.read_text(), 'evidence', panel.render_evidence(ROOT)))
 
     tpl = (ROOT / 'case.html').read_text()
     slugs = [p['slug'] for p in ps]

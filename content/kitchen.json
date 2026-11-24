@@ -11,7 +11,7 @@
    "X...X"
   ],
   "status": "software",
-  "status_note": "Barely started, and local only: a command that plans a game from one sentence, builds it on a three.js starter and checks it in headless Chromium, with 28 tests. Six example games are built; none is public yet.",
+  "status_note": "Local only. The first toolkit is archived (decision 0011, Oct 30): a one-prompt game with no toolkit looked better than the toolkit build of the same sentence. Two lab games are made so far; none is public.",
   "oneliner": "One sentence in, a small game you can play from a link.",
   "role": "I wrote the intent, the research behind it and the landing page, and I am steering the visual direction.",
   "when": "2026-10",
@@ -38,26 +38,26 @@
   ],
   "spec": [
    {
-    "label": "commits",
-    "value": "7",
-    "source": "commits in the playdough repo, Oct 22, 2026"
+    "label": "latest decision",
+    "value": "0011, Oct 30",
+    "source": "playdough docs/decisions/0011-learn-by-making-games.md"
    },
    {
-    "label": "research notes",
-    "value": "4",
-    "source": "research notes in the playdough repo"
+    "label": "lab games",
+    "value": "2",
+    "source": "lab/games/001 and 002, read 2026-11-24"
    },
    {
-    "label": "vignette renders",
+    "label": "example games on the archived toolkit",
     "value": "6",
-    "source": "rendered on the visuals branch of the repo"
+    "source": "lab board, Oct 28, 2026"
    }
   ],
   "links": [],
   "body": [
-   "The goal: a stranger types one sentence, plays the result from a link, and gets a 20-second clip to share. That is the target, not a result. Today it is a local command: one sentence in, a playable three.js game out, checked in a headless browser.",
-   "It is a generator, not an engine. It sits on templates from mise_en_place and a design-brief step that turns a vague idea into a fun core loop before anything is built. A human playtest comes before anything is shared.",
-   "So far the useful work is visual: six rendered vignettes testing whether generated art can look deliberate. I learned to settle the look before the pipeline."
+   "The goal: a stranger types one sentence, plays the result from a link, and gets a 20-second clip to share. That is the target, not a result.",
+   "The first version was a command: one sentence in, a playable three.js game out, checked in a headless browser, built on a toolkit I had guessed at. Then a one-prompt game with no toolkit looked much better than the toolkit build of the same sentence. I archived the toolkit.",
+   "Now games are made one at a time from a sentence and three.js alone. Each one gets a written analysis, and nothing becomes a tool until it has recurred in five games and a trial shows it helps. Two lab games exist so far."
   ],
   "category": "software"
  },
@@ -200,7 +200,7 @@
    "XXXXX"
   ],
   "status": "prototype",
-  "status_note": "Working locally, not public yet: a command line with 36 tests, and on a separate branch a composer where Kev-4B builds a landing page section by section. A fine-tune raised section-order accuracy from 0.35 to 0.85; a TF-IDF baseline still wins overall (0.836 vs 0.750).",
+  "status_note": "Public on GitHub: a command line with 36 tests, and a composer where Kev-4B builds a landing page section by section. A fine-tune raised section-order accuracy from 0.35 to 0.85; a TF-IDF baseline still wins overall (0.836 vs 0.750).",
   "oneliner": "Answers an agent's multiple-choice questions fast and says how sure it is.",
   "role": "I wrote the intent, run the experiments, and studied what my earlier classifier attempts got wrong.",
   "when": "2026-10",
@@ -222,11 +222,6 @@
   ],
   "spec": [
    {
-    "label": "commits",
-    "value": "18 on all branches, 2 on main",
-    "source": "counted on all branches and on main, Oct 22, 2026"
-   },
-   {
     "label": "question types",
     "value": "3",
     "source": "the project's intent note: choose one, choose none, score"
@@ -235,6 +230,16 @@
     "label": "experiments",
     "value": "1",
     "source": "the first experiment, on its own branch: a Kev-4B picker, then a fine-tune on rubric labels"
+   },
+   {
+    "label": "held-out prompts",
+    "value": "114",
+    "source": "nibble experiments/001-shadcn-picker/README.md, Part 2"
+   },
+   {
+    "label": "time per page",
+    "value": "1.6 to 1.8 s",
+    "source": "same README, results table, Kev-4B on an RTX 3060"
    }
   ],
   "links": [
@@ -249,7 +254,7 @@
   ],
   "body": [
    "The target is a small model that picks among typed options in an agent pipeline, returns calibrated odds, and beats a big model on speed. It builds on Kev, an open model. A first comparison on 50 held-out prompts: Kev-0.8B on CPU scored 0.88 against 1.0 for Sonnet and ran about 1.3x faster. That sample is too small to call, and the gap is real.",
-   "The first experiment has Kev-4B compose shadcn landing pages, then a fine-tune on rubric labels on my shared 3060. It is exploratory and lives on a branch.",
+   "The first experiment has Kev-4B compose shadcn landing pages in 1.6 to 1.8 s, then a fine-tune on rubric labels on my shared 3060. With the fine-tune, the call to action lands right before the footer on every held-out page, against 15% before.",
    "My earlier classifiers taught me the most: one scored 44.5% on unseen wording at 97% confidence. Calibration on new phrasing is the real test."
   ],
   "category": "software"
@@ -266,10 +271,10 @@
    "X...."
   ],
   "status": "software",
-  "status_note": "Working on a branch, not public yet: 577 tests, a canvas that saves every artboard as a React TSX file, and an MCP server so an agent edits the same canvas live while you watch. A static demo replays a recorded agent edit.",
-  "oneliner": "A design canvas where every artboard is a real React file, and an agent edits it with you.",
+  "status_note": "Public on GitHub since Nov 14: a local canvas where the file on disk is the component, an MCP server so an agent edits the same canvas, and 804 tests at the Oct 30 merge. Not released as a product, and the replay demo is not live yet.",
+  "oneliner": "A local canvas where the file on disk is the component, and an agent edits it with you.",
   "role": "I wrote the spec, ran spikes in separate checkouts for canvas, files, tokens and agents, and captured the demos.",
-  "when": "2026-10",
+  "when": "2026-10 to 2026-11",
   "hero": {
    "src": "public/media/napkin/hero.jpg",
    "alt": "napkin title card, a folded corner"
@@ -293,19 +298,19 @@
   ],
   "spec": [
    {
-    "label": "commits",
-    "value": "248",
-    "source": "commits on the v1/paper branch, unpushed, read Oct 28, 2026"
-   },
-   {
     "label": "tests",
-    "value": "577",
-    "source": "the napkin test suite on v1/paper, per the lab board, Oct 28, 2026"
+    "value": "804",
+    "source": "napkin docs/progress.md:237: suite at the Oct 30 merge, 799 pass, 5 skipped"
    },
    {
-    "label": "spike checkouts",
-    "value": "12",
-    "source": "14 napkin checkouts minus docs and seo, counted Oct 22, 2026"
+    "label": "files on main",
+    "value": "1,274",
+    "source": "git ls-tree -r origin/main, read 2026-11-24"
+   },
+   {
+    "label": "branches on GitHub",
+    "value": "21",
+    "source": "git branch -r in the napkin repo, read 2026-11-24"
    }
   ],
   "links": [
@@ -319,8 +324,8 @@
    }
   ],
   "body": [
-   "The target: an agent and I edit one component on a canvas at once, and the result is a real component file on disk. In the spikes, the two-cursor demo runs; it is not a product and I have not used it for real work.",
-   "The spikes are small on purpose and live in separate checkouts. The spec borrows a short list of invariants from my earlier precision-canvas repo and leaves the rest of it behind.",
+   "The target: an agent and I edit one component on a canvas at once, and the result is a real component file on disk. The canvas opens any folder of HTML or TSX files and writes nothing there except the edits you make. It is not a product yet and I have not used it for real work.",
+   "The work happens in small branches with their own checkouts, merged when a blind critic passes them. The spec borrows a short list of invariants from my earlier precision-canvas repo and leaves the rest of it behind.",
    "I learned to start from the file format, because files on disk stay the source of truth."
   ],
   "category": "software"

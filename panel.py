@@ -1,4 +1,4 @@
-"""The home page's instrument panel: five projects as small working instruments, rendered at build time.
+"""The home page's instrument panel: seven projects as small working instruments, rendered at build time.
 
 build.py calls render() and writes the result between the <!-- build:work --> markers in index.html. Every tile is
 one link to its case page and is drawn in its finished state (the payoff), so the panel is complete with no JS,
@@ -7,6 +7,9 @@ packs, the cover plate draws itself, the specimen cycles faces and the schedule 
 
 Data, all read here and nowhere else:
   content/panel.json             the tiles: order, result lines, the lmr packing example, the vaasf schedule rows
+  content/recipes.json           the eleven 3060-recipes rows, for the lead tile's bar chart
+  content/evidence.json          the evidence strip under the index (render_evidence)
+  lab/lab.json                   counted for the Lab line
   content/runlog.json            aggregates of the anime pipeline run log (runlog_json(); the log itself is never copied)
   public/media/tasty_tunez/songs.json   pitch and loudness per song, for the cover plates
   fonts/files/families.json      the font library, for the specimen
@@ -159,7 +162,7 @@ def compare(c):
     looping clip (one stacked file, drawn to a canvas) once the tile is on screen."""
     return (
         '<figure class="an-vid"><div class="an-frame cmp" data-src="%s" style="--x:%d%%">'
-        '<img class="cmp-a" src="%s" srcset="%s" sizes="%s" width="1152" height="658" alt="%s" fetchpriority="high">'
+        '<img class="cmp-a" src="%s" srcset="%s" sizes="%s" width="1152" height="658" alt="%s" loading="lazy" decoding="async">'
         '<div class="cmp-b"><img src="%s" srcset="%s" sizes="%s" width="1152" height="658" alt="%s" decoding="async" fetchpriority="low"></div>'
         '<video class="cmp-v" muted loop playsinline preload="none" hidden aria-hidden="true"></video><canvas class="cmp-c" width="1152" height="658" hidden aria-hidden="true"></canvas>'
         '<span class="cmp-h" aria-hidden="true"><i>' + ARROWS + '</i></span>'
@@ -272,6 +275,85 @@ def vaasf_body(t):
     ) % (rows, parrow(), boxes)
 
 
+def rc_line(r):
+    """The readout line for one recipe, the same text site.js writes while it scans."""
+    t = '%s %s · %s' % (r['name'], r['params'], ('%g GB' % r['gb']) if r.get('gb') else r['quant'])
+    t += ' · %g tok/s' % r['decode']
+    if r.get('stock'): t += ' · stock %g' % r['stock']
+    return t
+
+
+def recipes_body(t, D):
+    rows, mx = D['rows'], D['max']
+    lis = []
+    for k, r in enumerate(rows):
+        st = r.get('stock')
+        bar = ('<i class="rc-s" style="width:%.2f%%"></i>' % (st / mx * 100) if st else '') + \
+              '<i class="rc-t" style="left:%.2f%%;width:%.2f%%;--i:%d"></i>' % ((st or 0) / mx * 100, (r['decode'] - (st or 0)) / mx * 100, k)
+        lis.append('<li%s><span class="rc-m">%s <i>%s</i></span><span class="rc-b">%s</span><b>%g</b></li>'
+                   % (' class="on"' if r['id'] == t['focus'] else '', esc(r['name']), esc(r['params']), bar, r['decode']))
+    said = '; '.join('%s %s: %g tokens a second%s' % (r['name'], r['params'], r['decode'], (', stock %g' % r['stock']) if r.get('stock') else '') for r in rows)
+    mp, c = D['map'], D['counts']
+    parts = ''.join('<i class="rc-p%d" style="flex:%d"></i>' % (k, p[1]) for k, p in enumerate(mp['parts']))
+    leg = ''.join('<span><i class="rc-p%d"></i>%s %s</span>' % (k, esc(p[0]), esc(p[2])) for k, p in enumerate(mp['parts']))
+    data = [[rc_line(r)] for r in rows]
+    foc = next(r for r in rows if r['id'] == t['focus'])
+    return (
+        '<div class="t-body rc">'
+        '<div class="rc-chart"><p class="ro-k"><span>decode, tokens a second</span><span class="rc-leg"><i class="rc-ks"></i>stock <i class="rc-kt"></i>my recipe</span></p>'
+        '<ol class="rc-rows" role="img" aria-label="%s">%s</ol>'
+        '<p class="rc-axis" aria-hidden="true"><span>0</span><span>%d</span><span>%d tok/s</span></p></div>'
+        '<div class="rc-ro" data-rows="%s">'
+        '<p class="ro-k"><span>recipes</span><span>one RTX 3060, %d GB</span></p>'
+        '<p class="ro-big"><b data-count="%d">%d</b><span>measured recipes</span></p>'
+        '<p class="rc-scan">%s</p>'
+        '<dl class="ro-cells"><div><dt>findings</dt><dd>%d</dd></div><div><dt>merged upstream</dt><dd>%d</dd></div><div><dt>agent skills</dt><dd>%d</dd></div></dl>'
+        '<p class="ro-k ro-vk"><span>%s</span></p>'
+        '<div class="rc-map" aria-hidden="true">%s</div><p class="rc-mapl">%s</p>'
+        '</div></div>'
+    ) % (esc('Decode speed of eleven recipes. ' + said), ''.join(lis), mx // 2, mx, esc(json.dumps(data)), D['vram_gb'], len(rows), len(rows),
+         esc(rc_line(foc)), c['findings'], c['merged'], c['skills'], esc(mp['label']), parts, leg)
+
+
+def selfheal_body(t):
+    f = t['field']; COLS = 23; C = 16
+    total, batch, single = f['total'], f['batch'], f['single']
+    cells = []
+    for k in range(total):
+        cls = 'b' if k < batch else ('s' if k < batch + single else 'f')
+        cells.append('<rect class="%s" x="%d" y="%d" width="12" height="12" style="--i:%d"/>' % (cls, (k % COLS) * C, (k // COLS) * C, k // 6))
+    rows = -(-total // COLS)
+    svg = ('<svg class="sh-field" viewBox="0 0 %d %d" shape-rendering="crispEdges" role="img" aria-label="%s">%s</svg>'
+           % (COLS * C - 4, rows * C - 4, esc('%d repeated values: %d became tokens in batches, %d one at a time, %d faded.' % (total, batch, single, total - batch - single)), ''.join(cells)))
+    vs = ''.join('<li class="%s"><span>%s</span><b>%s</b></li>' % ('open' if v[1] == 'open' else '', esc(v[0]), esc(v[1])) for v in t['verdicts'])
+    st = ''.join('<p><b>%s</b><span>%s</span></p>' % (esc(a), esc(b)) for a, b in t['stats'])
+    return (
+        '<div class="t-body sh">'
+        '<p class="sh-code"><code>%s</code><span>%s</span><code>%s</code></p>'
+        '<div class="sh-a"><p class="ro-k"><span>%d repeated values · %d design systems</span><span><b>%d</b> became tokens</span></p>%s'
+        '<p class="sh-leg"><span><i class="b"></i>%d in batches</span><span><i class="s"></i>%d one at a time</span><span><i class="f"></i>%d faded</span></p></div>'
+        '<div class="sh-b"><p class="ro-k"><span>four tests</span><span>verdict</span></p><ol class="sh-v">%s</ol>'
+        '<div class="lm-stats sh-stats">%s</div></div>'
+        '</div>'
+    ) % (esc(t['code'][0]), esc(t['code'][1]), esc(t['code'][2]), total, f['systems'], batch + single, svg, batch, single, total - batch - single, vs, st)
+
+
+def render_evidence(root):
+    """The strip between the index and About: checkable facts only, each one a link to its evidence."""
+    E = json.loads((root / 'content' / 'evidence.json').read_text())
+    lis = ''.join('<li><b class="ev__n">%s</b><span class="ev__t">%s</span><a class="ev__a" href="%s" target="_blank" rel="noopener">%s<span aria-hidden="true"> ↗</span></a></li>'
+                  % (esc(i['n']), esc(i['text']), esc(i['url']), esc(i['link'])) for i in E['items'])
+    return '\n<h2 class="h2">%s</h2>\n<ul class="ev__list">%s</ul>\n' % (esc(E['title']), lis)
+
+
+def lab_text(root):
+    d = json.loads((root / 'lab' / 'lab.json').read_text())
+    a = sum(len(g['items']) for g in d['groups']) + len(d.get('progress', {}).get('items', []))
+    b = len(d.get('research', {}).get('items', []))
+    c = len(d['experiments']['slugs'])
+    return 'Lab: %d projects in progress, %d model studies, %d finished experiments' % (a, b, c)
+
+
 def render(root, ps):
     cfg = json.loads((root / 'content' / 'panel.json').read_text())
     R = json.loads((root / 'content' / 'runlog.json').read_text())
@@ -284,6 +366,8 @@ def render(root, ps):
     for k, t in enumerate(cfg['tiles'], 1):
         s = t['slug']; p = by.get(s, {}); m = meta(s)
         if s == 'anime-pipeline': body = anime_body(t, R)
+        elif s == '3060-recipes': body = recipes_body(t, json.loads((root / 'content' / 'recipes.json').read_text()))
+        elif s == 'selfheal': body = selfheal_body(t)
         elif s == 'lmr': body = lmr_body(t)
         elif s == 'tasty_tunez': body = tasty_body(songs)
         elif s == 'fonts': body = type_body(t, fams, by.get('secret-sauce', {}), p)
@@ -293,9 +377,9 @@ def render(root, ps):
         lead = '<div class="t-a">'
         out.append(
             '<li class="tile t-%s acc%s" id="%s" style="%s" data-fonts="%s">%s%s%s%s%s</li>'
-            % (s, ' has-l' if s in ('tasty_tunez', 'vaasf') else '', s, style_vars(m), esc(' '.join(m.get('fonts') or [])),
+            % (s, ' has-l' if s in ('tasty_tunez', 'selfheal', 'vaasf') else '', s, style_vars(m), esc(' '.join(m.get('fonts') or [])),
                lead, head(p, t, k, faces if s == 'fonts' else None), res(t), body, '</div>'))
     out.append('</ol>')
     lab = cfg['lab']
-    out.append('<p class="lab-line"><a href="%s"><span>%s</span>%s</a></p>\n' % (esc(lab['href']), esc(lab['text']), parrow()))
+    out.append('<p class="lab-line"><a href="%s"><span>%s</span>%s</a></p>\n' % (esc(lab['href']), esc(lab_text(root)), parrow()))
     return '\n'.join(out)

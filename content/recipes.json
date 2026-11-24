@@ -1,0 +1,188 @@
+{
+ "_about": "The eleven recipes in the 3060-recipes README table, for the home tile (panel.py) and the case preview. Decode and prefill are tokens a second; stock is the same model with stock flags (kintsugi: the same build with the drafter off; qwen35-3d-coder: the Q8_0 file). page = has a recipe.json and a page on the live site.",
+ "source": "3060-recipes README table, read 2026-11-24; weights sizes from each recipe.json or promo-data.json; inkling-2-mini-uncensored stock from its promo-data.json; its size from RESULTS.md:12",
+ "max": 200,
+ "vram_gb": 12,
+ "map": {
+  "label": "DeepSeek-V4.1-Flash, 257 GB of weights",
+  "parts": [
+   [
+    "VRAM",
+    12,
+    "12 GB card"
+   ],
+   [
+    "RAM",
+    27,
+    "about 27 GB"
+   ],
+   [
+    "NVMe",
+    211,
+    "about 211 GB read in place"
+   ]
+  ],
+  "source": "deepseek-v41-strata/recipe.json, placement"
+ },
+ "counts": {
+  "findings": 38,
+  "merged": 1,
+  "skills": 8
+ },
+ "rows": [
+  {
+   "id": "deepseek-v41-strata",
+   "name": "DeepSeek-V4.1-Flash",
+   "params": "763B",
+   "gb": 257,
+   "quant": "IQ2_XXS",
+   "ctx": "8k",
+   "decode": 4.98,
+   "stock": null,
+   "prefill": 126,
+   "prefill_stock": null,
+   "how": "Strata. Dense weights and about 260 experts in VRAM, a 27 GB expert store in RAM, the rest read from NVMe.",
+   "page": 1
+  },
+  {
+   "id": "flint",
+   "name": "Flint",
+   "params": "40B MoE",
+   "gb": 23.4,
+   "quant": "Q4_K_M",
+   "ctx": "128k",
+   "decode": 58.8,
+   "stock": 48.2,
+   "prefill": 1708,
+   "prefill_stock": 329,
+   "how": "llama.cpp. Every routed expert in RAM, the freed VRAM spent on a cache of the hot ones.",
+   "page": 1
+  },
+  {
+   "id": "maxwell-v1-flash",
+   "name": "Maxwell-V1-Flash",
+   "params": "35B MoE",
+   "gb": 20.8,
+   "quant": "AD-Q4_K",
+   "ctx": "64k",
+   "decode": 48.0,
+   "stock": 35.9,
+   "prefill": 787,
+   "prefill_stock": 364,
+   "how": "llama.cpp with a port patch. Experts in RAM, an expert cache, f16 KV.",
+   "page": 0
+  },
+  {
+   "id": "qwen38-27b-family",
+   "name": "Qwen3.8 pi",
+   "params": "27B",
+   "gb": 11.4,
+   "quant": "IQ3_XXS",
+   "ctx": "32k",
+   "decode": 16.6,
+   "stock": 7.9,
+   "prefill": 543,
+   "prefill_stock": 475,
+   "how": "llama.cpp. q4_0 KV and the feed-forward weights of three layers in RAM.",
+   "page": 0
+  },
+  {
+   "id": "kintsugi-27b",
+   "name": "Kintsugi",
+   "params": "27B",
+   "gb": 10.5,
+   "quant": "EXL3 2.47 bpw",
+   "ctx": "262k",
+   "decode": 39.4,
+   "stock": 16.2,
+   "prefill": 591,
+   "prefill_stock": null,
+   "how": "The author's llama.cpp fork. Tiered KV cache and a drafter model.",
+   "page": 1
+  },
+  {
+   "id": "inkling-2-mini",
+   "name": "Inkling-2-Mini",
+   "params": "26.4B MoE",
+   "gb": 17.6,
+   "quant": "IQ4_NL",
+   "ctx": "64k",
+   "decode": 29.0,
+   "stock": 17.5,
+   "prefill": 145,
+   "prefill_stock": 39,
+   "how": "llama.cpp with two patches. Loop-core experts on the GPU, the rest in RAM.",
+   "page": 1
+  },
+  {
+   "id": "inkling-2-mini-uncensored",
+   "name": "Inkling-2-Mini unc.",
+   "params": "26.4B MoE",
+   "gb": 16.5,
+   "quant": "AD-Q4_K",
+   "ctx": "64k",
+   "decode": 29.6,
+   "stock": 17.2,
+   "prefill": 137,
+   "prefill_stock": 51.8,
+   "how": "The Inkling layout on an uncensored build.",
+   "page": 0
+  },
+  {
+   "id": "sensenova-loop-9b",
+   "name": "SenseNova-Loop",
+   "params": "9B",
+   "gb": 6.66,
+   "quant": "Q5_K_M",
+   "ctx": "128k",
+   "decode": 31.7,
+   "stock": 24.4,
+   "prefill": 829,
+   "prefill_stock": 857,
+   "how": "llama.cpp with one open pull request. q8_0 KV and its own two-token head.",
+   "page": 0
+  },
+  {
+   "id": "qwen35-9b-heretic",
+   "name": "Qwen3.5-9B Heretic",
+   "params": "9B",
+   "gb": 8.76,
+   "quant": "Q6_K",
+   "ctx": "64k",
+   "decode": 64.3,
+   "stock": 39.4,
+   "prefill": 1681,
+   "prefill_stock": 1787,
+   "how": "llama.cpp. All in VRAM, its own two-token head, f16 KV.",
+   "page": 0
+  },
+  {
+   "id": "nemotron-bolt-e4b",
+   "name": "Nemotron Bolt",
+   "params": "E4B",
+   "gb": 6.18,
+   "quant": "Q4_K_M",
+   "ctx": "64k",
+   "decode": 190.4,
+   "stock": 75.9,
+   "prefill": 3031,
+   "prefill_stock": 4890,
+   "how": "llama.cpp. All in VRAM with a drafter model.",
+   "page": 0
+  },
+  {
+   "id": "qwen35-3d-coder",
+   "name": "Qwen3.5 3D-Coder",
+   "params": "4B",
+   "gb": null,
+   "quant": "Q5_K_M",
+   "ctx": "64k",
+   "decode": 77.5,
+   "stock": 60.6,
+   "prefill": 2480,
+   "prefill_stock": null,
+   "how": "llama.cpp. Q5_K_M after Q4_K_M failed the render check.",
+   "page": 1
+  }
+ ]
+}

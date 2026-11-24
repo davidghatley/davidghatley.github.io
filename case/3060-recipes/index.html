@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="../../">
+<link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3060-recipes · David Hatley</title>
+<meta name="description" content="Measured recipes for running models far larger than 12 GB on one RTX 3060.">
+<meta property="og:title" content="3060-recipes · David Hatley">
+<meta property="og:description" content="Measured recipes for running models far larger than 12 GB on one RTX 3060.">
+<meta property="og:url" content="https://davidghatley.github.io/case/3060-recipes/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://davidghatley.github.io/public/media/3060-recipes/site.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/files/Stem7-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/files/Hoop-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="bundle.css">
+<link rel="canonical" href="https://davidghatley.github.io/case/3060-recipes/">
+</head>
+<body>
+<div class="ss-page site">
+<header class="site-head">
+  <a class="site-home" href="index.html">
+    <div class="ss-lockup"><svg class="ss-lockup__mark" viewBox="0 0 7 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" id="mk"><rect x="3" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></svg><span class="ss-lockup__lead"></span><span class="ss-lockup__name">David Hatley</span><span class="ss-lockup__line" data-draft="true">AI product engineer</span></div>
+  </a>
+</header>
+<main id="case"><!-- build:case -->
+<div class="static">
+<h1>3060-recipes</h1>
+<p>Measured recipes for running models far larger than 12 GB on one RTX 3060.</p>
+<p>3060-recipes is a set of measured recipes for running models that do not fit in 12 GB of VRAM on one RTX 3060. Each recipe gives the exact file, the engine build and the flags, with decode and prefill speeds beside the stock settings. The largest is DeepSeek-V4.1-Flash at 763B parameters. It answers at 4.6 to 5.0 tokens a second, with most of the model read from NVMe.</p>
+<p>Most of the speed comes from where the weights live and a few flags. Flint is a 40B mixture-of-experts model with 23.4 GB of weights. The recipe keeps every routed expert in RAM and spends the freed VRAM on a cache of the hot ones. Decode went from 48.2 to 58.8 tokens a second, and prefill from 329 to 1,708, at a 128k context.</p>
+<p>I write down what I learn as findings, 38 so far, and each one cites the result lines behind it. Some are negative. Smaller expert quants did not speed up decode on the CPU. A health check was once answered by another server, so a run measured the wrong thing.</p>
+<p>The repo is made to be used by other people and by their agents. A JSON schema and a validator check every recipe and finding in CI. The site publishes llms.txt and recipes.json, and eight agent skills cover finding, running and submitting a recipe. The Flint recipe was merged into sybil-solutions/local-ai-registry on Nov 23, 2026.</p>
+<p>Everything is measured on one machine: an RTX 3060 12 GB, an i5-12500, 62 GB of RAM and an NVMe drive. Six of the eleven recipes do not have a recipe.json or a site page yet.</p>
+<ul><li><a href="https://davidghatley.github.io/3060-recipes/">Live site</a></li><li><a href="https://github.com/davidghatley/3060-recipes">Code on GitHub</a></li><li><a href="https://github.com/sybil-solutions/local-ai-registry/pull/459">Merged pull request</a></li></ul>
+</div>
+<!-- /build:case --></main>
+<footer class="site-foot px16">
+  <a href="index.html#work"><span aria-hidden="true">←</span> Index</a>
+  <span class="site-foot__r"><a href="mailto:davidhatley@me.com">davidhatley@me.com</a><!-- LinkedIn: waiting for David's profile URL; set href and unwrap the template --><template data-slot="linkedin"><a target="_blank" rel="noopener">LinkedIn ↗</a></template><a href="https://github.com/davidghatley" target="_blank" rel="noopener">GitHub ↗</a><a href="https://buymeacoffee.com/davidhatley" target="_blank" rel="noopener">Buy me a coffee ↗</a></span>
+</footer>
+<div id="zoom" class="zoom" hidden role="dialog" aria-label="Image zoom"><button type="button" class="zoom__x px16" id="zoomx" aria-label="Close">CLOSE</button><img alt=""><p class="zoom__cap"></p></div>
+<button type="button" id="totop" class="totop px16" aria-label="Back to top" hidden>TOP</button>
+<script defer src="public/glyphs.js"></script>
+<script>window.PAGE="case";window.SLUG="3060-recipes"</script>
+<script defer src="site.js"></script>
+</body>
+</html>

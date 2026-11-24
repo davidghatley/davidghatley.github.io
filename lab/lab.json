@@ -1,49 +1,137 @@
 {
-  "intro": "This is what I'm building now, shown as it stands. Each project moves to the index once it clears a public demo bar, and the board shows how far each one has left to go.",
+  "intro": "This is what I'm building now, shown as it stands. A project moves to the index once it clears its demo bar, and the board shows how far each one has left to go. Below the board: private model studies with what they found, and the experiments that fed these tools.",
   "groups": [
     {
       "id": "built",
-      "title": "built, not shipped yet",
-      "note": "Working code on branches. Not public yet.",
+      "title": "built, demo bar not met",
+      "note": "Working code. napkin and nibble are public on GitHub.",
       "items": [
         {
           "slug": "napkin",
-          "what": "A working canvas with 577 tests. Every artboard is a React file on disk, and an agent edits the same canvas over MCP while you watch.",
-          "img": {"src": "public/media/napkin/paper-mcp.png", "alt": "The napkin canvas: a Landing artboard, its layers, and the change list showing two edits made by claude.", "ratio": "16 / 10"},
+          "what": "A local canvas for components. The file on disk is the component, and you edit it in the browser, in your editor, or through an agent over MCP. 804 tests at the Oct 30 merge.",
+          "img": {
+            "src": "public/media/napkin/paper-mcp.png",
+            "alt": "The napkin canvas: a Landing artboard, its layers, and the change list showing two edits made by claude.",
+            "ratio": "16 / 10"
+          },
           "bar": "An agent-edit replay demo is live, with a video.",
           "steps": [
-            [1, "Canvas that saves every artboard as a TSX file, 577 tests"],
-            [1, "MCP server: an agent edits the same canvas live"],
-            [1, "Static demo that replays a recorded agent edit"],
-            [0, "Replay demo live on a public link"],
-            [0, "Video of the demo"]
+            [
+              1,
+              "Canvas where every component is a real HTML or TSX file, 804 tests"
+            ],
+            [
+              1,
+              "MCP server: an agent edits the same canvas live"
+            ],
+            [
+              1,
+              "Code public on GitHub, pushed Nov 14"
+            ],
+            [
+              0,
+              "Replay demo live on a public link"
+            ],
+            [
+              0,
+              "Video of the demo"
+            ]
           ]
         },
         {
           "slug": "nibble",
           "what": "A small model, Kev-4B, composes a landing page section by section in about 1.7 s. A fine-tune on my 3060 made its section order much better.",
-          "chart": {"label": "composer, before and after the fine-tune", "groups": [
-            {"label": "section order", "rows": [["base", 0.35, "0.35"], ["tuned", 0.85, "0.85"]]},
-            {"label": "call to action before footer", "rows": [["base", 0.149, "0.149"], ["tuned", 1.0, "1.00"]]}
-          ], "foot": "A TF-IDF baseline still wins overall: 0.836 vs 0.750."},
+          "chart": {
+            "label": "composer, before and after the fine-tune",
+            "groups": [
+              {
+                "label": "section order",
+                "rows": [
+                  [
+                    "base",
+                    0.35,
+                    "0.35"
+                  ],
+                  [
+                    "tuned",
+                    0.85,
+                    "0.85"
+                  ]
+                ]
+              },
+              {
+                "label": "call to action before footer",
+                "rows": [
+                  [
+                    "base",
+                    0.149,
+                    "0.149"
+                  ],
+                  [
+                    "tuned",
+                    1.0,
+                    "1.00"
+                  ]
+                ]
+              }
+            ],
+            "foot": "A TF-IDF baseline still wins overall: 0.836 vs 0.750."
+          },
           "bar": "The composer replay demo is live.",
           "steps": [
-            [1, "Command line, nibble ask and compare, 36 tests"],
-            [1, "Held-out comparison with Sonnet: 0.88 vs 1.00 on 50 prompts"],
-            [1, "Composer: Kev-4B builds a page section by section"],
-            [1, "Fine-tune: section order from 0.35 to 0.85"],
-            [0, "Composer replay demo live"]
+            [
+              1,
+              "Command line, nibble ask and compare, 36 tests"
+            ],
+            [
+              1,
+              "Composer: Kev-4B builds a page section by section"
+            ],
+            [
+              1,
+              "Fine-tune: section order from 0.35 to 0.85 on 114 held-out prompts"
+            ],
+            [
+              1,
+              "Live recording with the fine-tune: a rebuild in 1.5 to 2.2 s after each edit"
+            ],
+            [
+              0,
+              "Composer replay demo live"
+            ]
           ]
         },
         {
           "slug": "playdough",
-          "what": "Barely started. One sentence becomes a three.js game that is checked in headless Chromium. Six example games are built.",
-          "img": {"src": "public/media/playdough/frog-pond.jpg", "alt": "An isometric pond diorama generated from the sentence: a frog hops across lily pads and a frozen pond to catch flies.", "ratio": "16 / 10", "pos": "50% 50%"},
-          "bar": "The six games are playable from a public link.",
+          "what": "One sentence becomes a three.js game, checked in headless Chromium. I archived the first toolkit after a one-prompt game with no toolkit looked better. Now I make games one at a time and keep only the tools that earn their place.",
+          "img": {
+            "src": "public/media/playdough/frog-pond.jpg",
+            "alt": "An isometric pond diorama generated from the sentence: a frog hops across lily pads and a frozen pond to catch flies.",
+            "ratio": "16 / 10",
+            "pos": "50% 50%"
+          },
+          "bar": "A pattern shows up in five lab games and a trial shows it helps.",
           "steps": [
-            [1, "playdough make: plan, build, check in headless Chromium, 28 tests"],
-            [1, "Six playable example games"],
-            [0, "Six games playable from a public link"]
+            [
+              1,
+              "playdough make: plan, build, check in headless Chromium, 28 tests"
+            ],
+            [
+              1,
+              "Six example games on the first toolkit"
+            ],
+            [
+              1,
+              "Toolkit archived, Oct 30 (decision 0011)"
+            ],
+            [
+              1,
+              "Two lab games made with no toolkit"
+            ],
+            [
+              0,
+              "Five lab games, each with a written analysis"
+            ]
           ]
         }
       ]
@@ -56,37 +144,84 @@
         {
           "slug": "bonfire",
           "what": "Four tries run side by side and the best is kept. A run survives kill -9 by resuming from its event log. So far on recorded model replies.",
-          "log": {"src": "public/media/bonfire/demo-kill-restart.txt", "lines": [
-            "[demo] kill -9 3238142",
-            "r-20261022-135155  INTERRUPTED  (no owner process)",
-            "[demo] restarting: bonfire resume",
-            "  w2  back to step 3 (2 saved)",
-            "round 1  score  w1 0/2  w2 2/2  w3 1/2  w4 2/2",
-            "PASS  every check passes · winner w2 · 1 resume, 0 finished steps re-run"
-          ]},
+          "log": {
+            "src": "public/media/bonfire/demo-kill-restart.txt",
+            "lines": [
+              "[demo] kill -9 3238142",
+              "r-20261022-135155  INTERRUPTED  (no owner process)",
+              "[demo] restarting: bonfire resume",
+              "  w2  back to step 3 (2 saved)",
+              "round 1  score  w1 0/2  w2 2/2  w3 1/2  w4 2/2",
+              "PASS  every check passes · winner w2 · 1 resume, 0 finished steps re-run"
+            ]
+          },
           "bar": "A live agent run goes end to end on a real task.",
           "steps": [
-            [1, "Four tries side by side, best kept"],
-            [1, "Resumes after kill -9 from its event log, 22 tests"],
-            [0, "Live model calls"],
-            [0, "Live run end to end on a real task"]
+            [
+              1,
+              "Four tries side by side, best kept"
+            ],
+            [
+              1,
+              "Resumes after kill -9 from its event log, 22 tests"
+            ],
+            [
+              0,
+              "Live model calls"
+            ],
+            [
+              0,
+              "Live run end to end on a real task"
+            ]
           ]
         },
         {
           "slug": "mise_en_place",
           "what": "A command line and five Claude Code skills prepare any task into a folder whose index records each item's source and status.",
-          "file": {"label": "index.md, recorded from a real agent run", "head": ["path", "status"], "rows": [
-            ["research/launch-event-research.md", "gathered"],
-            ["assets/event-flow.spec.json", "made"],
-            ["assets/event-flow.svg", "made"],
-            ["research/open-decisions.md", "open: date, venue, budget"]
-          ], "foot": "Task: plan a one-day launch event for a neighborhood tool library"},
+          "file": {
+            "label": "index.md, recorded from a real agent run",
+            "head": [
+              "path",
+              "status"
+            ],
+            "rows": [
+              [
+                "research/launch-event-research.md",
+                "gathered"
+              ],
+              [
+                "assets/event-flow.spec.json",
+                "made"
+              ],
+              [
+                "assets/event-flow.svg",
+                "made"
+              ],
+              [
+                "research/open-decisions.md",
+                "open: date, venue, budget"
+              ]
+            ],
+            "foot": "Task: plan a one-day launch event for a neighborhood tool library"
+          },
           "bar": "An agent's use of the prep is measured.",
           "steps": [
-            [1, "mep init, index and check, 20 tests"],
-            [1, "Five Claude Code skills"],
-            [1, "Two prep folders recorded from real agent runs"],
-            [0, "Measured use of prep by an agent"]
+            [
+              1,
+              "mep init, index and check, 20 tests"
+            ],
+            [
+              1,
+              "Five Claude Code skills"
+            ],
+            [
+              1,
+              "Two prep folders recorded from real agent runs"
+            ],
+            [
+              0,
+              "Measured use of prep by an agent"
+            ]
           ]
         }
       ]
@@ -99,13 +234,30 @@
         {
           "slug": "rack10",
           "what": "Every part is modelled in OpenSCAD and exported: 61 STLs, printed joints only, no screws.",
-          "img": {"src": "public/media/rack10/exploded.jpg", "alt": "Exploded view of rack10: walls, crossbars and three trays, each a parametric OpenSCAD module.", "ratio": "16 / 10", "pos": "50% 40%"},
+          "img": {
+            "src": "public/media/rack10/exploded.jpg",
+            "alt": "Exploded view of rack10: walls, crossbars and three trays, each a parametric OpenSCAD module.",
+            "ratio": "16 / 10",
+            "pos": "50% 40%"
+          },
           "bar": "A printed level is photographed.",
           "steps": [
-            [1, "Every part modelled in OpenSCAD"],
-            [1, "61 STLs exported"],
-            [1, "Fit coupon for the clearance"],
-            [0, "A printed level, photographed"]
+            [
+              1,
+              "Every part modelled in OpenSCAD"
+            ],
+            [
+              1,
+              "61 STLs exported"
+            ],
+            [
+              1,
+              "Fit coupon for the clearance"
+            ],
+            [
+              0,
+              "A printed level, photographed"
+            ]
           ]
         }
       ]
@@ -113,7 +265,101 @@
   ],
   "experiments": {
     "title": "finished experiments",
-    "note": "Each one is finished, and what it taught went into a tool above.",
-    "slugs": ["system-one-mini", "system-a", "benchlet", "gauntlet", "primitive", "precision-canvas"]
+    "note": "Three from September. What each one taught went into a tool above.",
+    "slugs": [
+      "system-one-mini",
+      "system-a",
+      "benchlet"
+    ]
+  },
+  "research": {
+    "title": "model research, private",
+    "note": "Studies on my one RTX 3060. The code is private. Each card says what was measured and what it showed.",
+    "items": [
+      {
+        "title": "kvoracle",
+        "glyph": [
+          "XXXXX",
+          "X...X",
+          "X.X.X",
+          "X...X",
+          "XXXXX"
+        ],
+        "what": "How close do five KV-cache eviction rules get to a perfect-hindsight oracle? On a hidden-number task, three rules kept 0.84 to 0.88 of the oracle's attention mass at a 10% budget and found the number 0 times in 10. SnapKV kept 0.95 and found it 10 in 10.",
+        "state": "finished · 2 of 3 refuted",
+        "source": "kvoracle RESEARCH.md:284-286, 373; Qwen2.5-7B-Instruct 4-bit, 10 prompts per task"
+      },
+      {
+        "title": "small-model-lab",
+        "glyph": [
+          "X.X.X",
+          ".....",
+          "X.X.X",
+          ".....",
+          "X.X.X"
+        ],
+        "what": "A design loop: a 7B coder model writes landing pages, local vision judges pick the better of each pair, and DPO trains on the picks. After two rounds the judge preferred the tuned model 0.93 of the time. An audit showed why: one purple gradient went from 28% to 63% of pages. Round 2 is on hold.",
+        "state": "2 rounds done, audited · on hold",
+        "source": "small-model-lab LEDGER.md:22-28; 1 seed, 1 sample per brief"
+      },
+      {
+        "title": "merge-lab",
+        "glyph": [
+          "X...X",
+          ".X.X.",
+          "..X..",
+          "..X..",
+          "..X.."
+        ],
+        "what": "Three registered studies on model merging and coresets. No prediction is judged yet. So far: on ResNet-20, weight matching was little better than a random permutation (barrier 2.14 against 2.39), and an influence-based selector picked 495 positive examples out of 500.",
+        "state": "in progress · 0 of 10 judged",
+        "source": "merge-lab research/geometry.md:144, research/coresets.md:59, research/PROGRAM.md"
+      }
+    ]
+  },
+  "progress": {
+    "title": "started",
+    "note": "Early work. Each one runs, none has met a demo bar.",
+    "items": [
+      {
+        "title": "onecard",
+        "glyph": [
+          "XXXXX",
+          "X...X",
+          "XXXXX",
+          "..X..",
+          ".XXX."
+        ],
+        "what": "The GPU queue, per-job RAM cap and run ledger from my anime pipeline, pulled out as a small toolkit for sharing one GPU between many jobs. Bash and the Python standard library.",
+        "state": "built · 20 tests · local repo",
+        "source": "onecard README.md:87; grep def test_ in tests/: 20"
+      },
+      {
+        "title": "zest",
+        "glyph": [
+          "XXXX.",
+          "X..XX",
+          "X...X",
+          "X...X",
+          "XXXXX"
+        ],
+        "what": "A local document reader on models with Apache or MIT licences. In the first spike it read a report page and a tilted phone photo of it, with all 20 table cells exact on both, in about 2.3 GB of VRAM.",
+        "state": "phase 0 spike done",
+        "source": "zest notes/2026-11-05-spike.md:7-15"
+      },
+      {
+        "title": "game-factory",
+        "glyph": [
+          "X.X.X",
+          "XXXXX",
+          "X.X.X",
+          "XXXXX",
+          "X.X.X"
+        ],
+        "what": "A template that stamps small 3D co-op games in Godot and moves each through evidence gates. 43 games exist and 42 pass the headless three-process smoke test. None has had its human playtest yet.",
+        "state": "43 games · 0 playtested",
+        "source": "game-factory games/ folders and gate files, read 2026-11-24"
+      }
+    ]
   }
 }

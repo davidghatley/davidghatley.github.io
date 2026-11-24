@@ -1,0 +1,62 @@
+{
+ "_about": "The evidence strip on the home page. Facts only; every item links to where it can be checked. Sources say how each number was read.",
+ "title": "Evidence",
+ "items": [
+  {
+   "n": "1",
+   "text": "pull request merged into sybil-solutions/local-ai-registry: the Flint recipe for one 12 GB RTX 3060. Merged Nov 23, 2026.",
+   "link": "PR #459",
+   "url": "https://github.com/sybil-solutions/local-ai-registry/pull/459",
+   "source": "gh pr view 459 -R sybil-solutions/local-ai-registry: MERGED, mergedAt 2026-11-23T19:03:30Z"
+  },
+  {
+   "n": "16",
+   "text": "public repositories on GitHub, not counting one fork.",
+   "link": "github.com/davidghatley",
+   "url": "https://github.com/davidghatley?tab=repositories",
+   "source": "gh repo list davidghatley, 2026-11-24: 17 PUBLIC, 1 of them a fork"
+  },
+  {
+   "n": "804",
+   "text": "tests in napkin, a design canvas, at its Oct 30 merge: 799 pass, 5 skip without their environment.",
+   "link": "napkin/docs/progress.md",
+   "url": "https://github.com/davidghatley/napkin/blob/main/docs/progress.md",
+   "source": "napkin docs/progress.md:237 on main"
+  },
+  {
+   "n": "518",
+   "text": "tests in lmr, behind a ten-stage freeze gate.",
+   "link": "lmr README",
+   "url": "https://github.com/davidghatley/local-mobile-research#readme",
+   "source": "local-mobile-research README.md:78"
+  },
+  {
+   "n": "97",
+   "text": "tests in tasty_tunez, collected by pytest.",
+   "link": "tasty_tunez/tests",
+   "url": "https://github.com/davidghatley/tasty_tunez/tree/main/tests",
+   "source": "pytest --collect-only -q in tasty_tunez, 2026-11-24: 97 tests collected"
+  },
+  {
+   "n": "38",
+   "text": "written findings in 3060-recipes, each citing its result lines. Some record what did not work.",
+   "link": "3060-recipes/findings",
+   "url": "https://github.com/davidghatley/3060-recipes/tree/main/findings",
+   "source": "count of findings/*.md on main, 2026-11-24"
+  },
+  {
+   "n": "2",
+   "text": "CI workflows in 3060-recipes: one checks every recipe and finding against a schema, one builds and deploys the site.",
+   "link": ".github/workflows",
+   "url": "https://github.com/davidghatley/3060-recipes/tree/main/.github/workflows",
+   "source": ".github/workflows/validate.yml and pages.yml on main"
+  },
+  {
+   "n": "15",
+   "text": "design systems mined for selfheal. Every number in its film is listed beside its source and recomputed by a script.",
+   "link": "selfheal/share/claims.md",
+   "url": "https://github.com/davidghatley/selfheal/blob/main/share/claims.md",
+   "source": "selfheal share/claims.json multi_systems; share/claims.md"
+  }
+ ]
+}

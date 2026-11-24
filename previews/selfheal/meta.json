@@ -1,0 +1,11 @@
+{
+  "accent": "#9a5200",
+  "accent_dark": "#f5a24a",
+  "on_accent": "#f9f9f5",
+  "label": "slip or desire path",
+  "fonts": [
+    "{base}fonts/files/fonts.css"
+  ],
+  "font_display": "\"Notch\", var(--font-pixel)",
+  "font_weight": 400
+}
