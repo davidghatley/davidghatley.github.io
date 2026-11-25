@@ -75,13 +75,13 @@ export default function mount(root, { mode }) {
     <p class="note"></p></div>
     <div class="ch"><div class="k">Headline result &middot; 50 held-out prompts, 350 decisions</div>
     <h3>Accuracy</h3><div class="acc"></div><h3 style="margin-top:12px">Median wall time, seconds</h3><div class="lt"></div>
-    <p class="note">Kev-0.8B on a CPU is 12 points behind the big model and 1.3x faster. The labels were written by Claude, so the big model's 1.00 partly measures shared judgement. Verdict in the repo: too few prompts (50 &lt; 200).</p></div><div class="route"><div class="k">Threshold routing &middot; drag the line, watch the 350 recorded decisions move</div>
+    <p class="note">Kev-0.8B on a CPU is 12 points behind the big model and 1.3x faster. The labels came from the big model's own family, so its 1.00 partly measures shared judgement. Verdict in the repo: too few prompts (50 &lt; 200).</p></div><div class="route"><div class="k">Threshold routing &middot; drag the line, watch the 350 recorded decisions move</div>
     <div class="rflow"><div class="st s0"><div class="k">1 Question</div><div class="rq"></div></div><div class="st s1"><div class="k">2 Kev-0.8B picks</div><div class="px16 rp"></div></div><div class="st s2"><div class="k">3 Sure enough?</div><div class="px16 rc"></div></div><div class="st s3"><div class="k">4 Answer used</div><div class="rr"></div></div></div>
     <div class="gauge"><div class="mk2"></div><div class="tl"></div><input type="range" min="0.40" max="0.90" step="0.01" aria-label="Routing threshold"></div>
     <div class="k" style="display:flex;justify-content:space-between"><span>0.40</span><span>confidence of the pick</span><span>0.90</span></div>
     <div class="ex rbtn"></div>
     <div class="rsum"><div><span class="k">Threshold</span><div class="px32 rt2"></div></div><div><span class="k">Sent to big model</span><div class="px32 rn"></div></div><div><span class="k">Avg latency per decision</span><div class="px32 rl"></div><span class="k">ms</span></div><div><span class="k">Accuracy vs labels</span><div class="px32 ra"></div></div></div>
-    <p class="note">Rule from nibble&rsquo;s landing page ("under 0.70, ask the big model"); 0.70 is the site&rsquo;s example line, not a tuned optimum. Data: the 350 decisions of the 2026-10-18 compare. A call&rsquo;s wall time is split evenly over its 7 decisions; a routed decision pays both models. Labels were written by Claude.</p></div>`;
+    <p class="note">Rule from nibble&rsquo;s landing page ("under 0.70, ask the big model"); 0.70 is the site&rsquo;s example line, not a tuned optimum. Data: the 350 decisions of the 2026-10-18 compare. A call&rsquo;s wall time is split evenly over its 7 decisions; a routed decision pays both models. The labels came from the big model's own family.</p></div>`;
   const $ = s => el.querySelector(s);
   const exb = $('.ex'), tog = $('.ex2'), rows = $('.rows'), lat = $('.lat');
   EX.forEach((e, i) => { const b = document.createElement('button'); b.textContent = e.id; b.title = e.t; b.onclick = () => { ex = i; render(true); }; exb.appendChild(b); });

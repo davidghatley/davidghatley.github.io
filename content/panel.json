@@ -156,5 +156,9 @@
   "lab": {
     "href": "lab/",
     "_text": "counted from lab/lab.json by panel.lab_text()"
-  }
+  },
+  "specimen_skip": [
+    "Notch"
+  ],
+  "_specimen_skip": "Faces left out of the home type tile's specimen rotation and name scramble (David, 2026-11-24: Notch only on the font library pages). The '16 families' line still counts the library."
 }

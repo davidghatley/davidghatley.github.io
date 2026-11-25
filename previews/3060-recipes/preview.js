@@ -6,7 +6,7 @@ const CSS = `
 .pv-3060.is-narrow{grid-template-columns:1fr;gap:16px}
 .pv-3060 .k{margin:0 0 8px;font:500 12px/16px var(--font-mono);letter-spacing:.8px;text-transform:uppercase;color:var(--ink-muted)}
 .pv-3060 .list{display:grid;border-bottom:1px solid var(--ink)}
-.pv-3060 button{display:grid;grid-template-columns:minmax(0,1fr) 72px 48px;gap:8px;align-items:center;height:28px;padding:0 8px 0 6px;margin:0;border:0;border-top:1px solid var(--rule);border-left:2px solid transparent;background:transparent;color:var(--ink-muted);font:500 12px/16px var(--font-mono);text-align:left;cursor:pointer;border-radius:0}
+.pv-3060 button{display:grid;grid-template-columns:minmax(0,1fr) 72px 48px;gap:8px;align-items:center;height:28px;padding:0 8px;margin:0;border:0;border-top:1px solid var(--rule);border-left:2px solid transparent;background:transparent;color:var(--ink-muted);font:500 12px/16px var(--font-mono);text-align:left;cursor:pointer;border-radius:0}
 .pv-3060 button:hover{color:var(--ink);background:var(--sheet)}
 .pv-3060 button[aria-pressed=true]{color:var(--ink);background:var(--sheet);border-left-color:var(--accent)}
 .pv-3060 button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}

@@ -11,7 +11,7 @@
           "what": "A local canvas for components. The file on disk is the component, and you edit it in the browser, in your editor, or through an agent over MCP. 804 tests at the Oct 30 merge.",
           "img": {
             "src": "public/media/napkin/paper-mcp.png",
-            "alt": "The napkin canvas: a Landing artboard, its layers, and the change list showing two edits made by claude.",
+            "alt": "The napkin canvas: a Landing artboard, its layers, and the change list showing two edits made by an agent.",
             "ratio": "16 / 10"
           },
           "bar": "An agent-edit replay demo is live, with a video.",
@@ -81,7 +81,7 @@
           "steps": [
             [
               1,
-              "Command line, nibble ask and compare, 36 tests"
+              "Command line: nibble ask and compare"
             ],
             [
               1,
@@ -280,27 +280,33 @@
         "title": "kvoracle",
         "glyph": [
           "XXXXX",
-          "X...X",
           "X.X.X",
+          "XXX.X",
           "X...X",
           "XXXXX"
         ],
         "what": "How close do five KV-cache eviction rules get to a perfect-hindsight oracle? On a hidden-number task, three rules kept 0.84 to 0.88 of the oracle's attention mass at a 10% budget and found the number 0 times in 10. SnapKV kept 0.95 and found it 10 in 10.",
         "state": "finished · 2 of 3 refuted",
-        "source": "kvoracle RESEARCH.md:284-286, 373; Qwen2.5-7B-Instruct 4-bit, 10 prompts per task"
+        "source": "kvoracle RESEARCH.md:284-286, 373; Qwen2.5-7B-Instruct 4-bit, 10 prompts per task",
+        "slug": "kvoracle",
+        "accent": "#7a5a12",
+        "accent_dark": "#e0b75a"
       },
       {
         "title": "small-model-lab",
         "glyph": [
-          "X.X.X",
-          ".....",
-          "X.X.X",
-          ".....",
-          "X.X.X"
+          "XXX..",
+          "X.X..",
+          "XXX.X",
+          "...XX",
+          "..XXX"
         ],
         "what": "A design loop: a 7B coder model writes landing pages, local vision judges pick the better of each pair, and DPO trains on the picks. After two rounds the judge preferred the tuned model 0.93 of the time. An audit showed why: one purple gradient went from 28% to 63% of pages. Round 2 is on hold.",
         "state": "2 rounds done, audited · on hold",
-        "source": "small-model-lab LEDGER.md:22-28; 1 seed, 1 sample per brief"
+        "source": "small-model-lab LEDGER.md:22-28; 1 seed, 1 sample per brief",
+        "slug": "small-model-lab",
+        "accent": "#8a3d1c",
+        "accent_dark": "#f0a27c"
       },
       {
         "title": "merge-lab",
@@ -313,7 +319,10 @@
         ],
         "what": "Three registered studies on model merging and coresets. No prediction is judged yet. So far: on ResNet-20, weight matching was little better than a random permutation (barrier 2.14 against 2.39), and an influence-based selector picked 495 positive examples out of 500.",
         "state": "in progress · 0 of 10 judged",
-        "source": "merge-lab research/geometry.md:144, research/coresets.md:59, research/PROGRAM.md"
+        "source": "merge-lab research/geometry.md:144, research/coresets.md:59, research/PROGRAM.md",
+        "slug": "merge-lab",
+        "accent": "#3d5a2a",
+        "accent_dark": "#a5cf86"
       }
     ]
   },
@@ -332,7 +341,8 @@
         ],
         "what": "The GPU queue, per-job RAM cap and run ledger from my anime pipeline, pulled out as a small toolkit for sharing one GPU between many jobs. Bash and the Python standard library.",
         "state": "built · 20 tests · local repo",
-        "source": "onecard README.md:87; grep def test_ in tests/: 20"
+        "source": "onecard README.md:87; grep def test_ in tests/: 20",
+        "slug": "onecard"
       },
       {
         "title": "zest",
@@ -345,7 +355,8 @@
         ],
         "what": "A local document reader on models with Apache or MIT licences. In the first spike it read a report page and a tilted phone photo of it, with all 20 table cells exact on both, in about 2.3 GB of VRAM.",
         "state": "phase 0 spike done",
-        "source": "zest notes/2026-11-05-spike.md:7-15"
+        "source": "zest notes/2026-11-05-spike.md:7-15",
+        "slug": "zest"
       },
       {
         "title": "game-factory",
@@ -358,7 +369,8 @@
         ],
         "what": "A template that stamps small 3D co-op games in Godot and moves each through evidence gates. 43 games exist and 42 pass the headless three-process smoke test. None has had its human playtest yet.",
         "state": "43 games · 0 playtested",
-        "source": "game-factory games/ folders and gate files, read 2026-11-24"
+        "source": "game-factory games/ folders and gate files, read 2026-11-24",
+        "slug": "game-factory"
       }
     ]
   }

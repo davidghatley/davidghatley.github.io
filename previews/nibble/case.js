@@ -84,7 +84,7 @@ export default function renderCase(root, { project, base, meta }) {
     </div></section>
     <section class="entry"><div class="date">Open<small>Questions</small></div><div>
       <h2>Open questions</h2>
-      <ol class="oq"><li>Who decides the right answers? Labels here were written by Claude, and the big model is Claude. Hand labels or run outcomes are needed.</li>
+      <ol class="oq"><li>Who decides the right answers? The labels here came from the big model's own family. Hand labels or run outcomes are needed.</li>
       <li>How large must the held-out set be, and what margin counts as at least as well? Placeholders are 200 prompts and &minus;5 points.</li>
       <li>Which Kev size? Kev-0.8B scores 0.697 on Kev&rsquo;s never-trained test sources against 0.838 for Kev-4B.</li>
       <li>What does faster mean: lower median wall time than the big model on the same machine, or an absolute target?</li></ol>
@@ -94,7 +94,7 @@ export default function renderCase(root, { project, base, meta }) {
       <div class="links">${L ? `<a class="p" href="${esc(L.url)}">Landing page</a>` : ''}${G ? `<a href="${esc(G.url)}">GitHub</a>` : ''}${others.map(o => `<a href="${esc(o.url)}">${esc(o.label)}</a>`).join('')}</div>
     </div></section>
   </div>
-  <aside class="margin"><div class="k">Margin note</div><b>TOO-FEW</b><p>The headline gap is 12 points on 50 prompts. The pre-set size floor is 200, so this is a read, not a result. The big model's 1.000 is graded against labels written by Claude.</p>
+  <aside class="margin"><div class="k">Margin note</div><b>TOO-FEW</b><p>The headline gap is 12 points on 50 prompts. The pre-set size floor is 200, so this is a read, not a result. The big model's 1.000 is graded against labels from its own family.</p>
   <p>Accuracy: Kev-0.8B 0.880, word count 0.871, Sonnet 1.000. Median wall: 2.26 s vs 2.95 s.</p></aside></div>`;
   const hero = el.querySelector('.top'); hero.style.viewTransitionName = 'hero-' + p.slug;
   el.querySelector('.glyph').style.viewTransitionName = 'glyph-' + p.slug;

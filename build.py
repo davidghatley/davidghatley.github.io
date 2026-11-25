@@ -4,14 +4,17 @@
   python3 build.py
 
 What it writes (all at the repo root, all committed; GitHub Pages still serves the repo as-is):
-  index.html         the instrument panel between <!-- build:work --> markers inside #work (panel.py): five tiles,
+  index.html         the instrument panel and the measurements ledger between <!-- build:work --> markers inside
+                     #work (panel.py), and the evidence strip between <!-- build:evidence --> markers: seven tiles,
                      each one link, in their finished state, so crawlers and no-JS readers get the whole index;
                      site.js only adds motion
   content/runlog.json  aggregates of ~/anime-pipeline/logs/runs.jsonl (read-only; kept as is when the log is absent)
   case/<slug>/       one share page per project: a copy of case.html with <base href="../../">, window.SLUG, and the
                      project's own <title>, description, canonical and Open Graph tags, plus its text as a static
                      fallback inside #case
-  lab/index.html     the lab board between <!-- build:lab --> markers, from lab/lab.json, content/*.json and
+  lab/index.html     the lab board, the private model research and the started projects (lab.json research and
+                     progress: cards with no case page, each with an id the ledger links to) and the finished
+                     experiments between <!-- build:lab --> markers, from lab/lab.json, content/*.json and
                      previews/<slug>/meta.json (accent and display face)
   sitemap.xml        the index, the font library, the lab and every case page
   robots.txt         keeps Disallow: /review/ and /dive/ and adds the Sitemap line
@@ -277,8 +280,8 @@ def lab_page(ps):
                  % (key, key, key, esc(sec['title']), len(sec['items'])))
         o.append('<p class="lane__note">%s</p><div class="xgrid">' % esc(sec['note']))
         for it in sec['items']:
-            o.append('<article class="lc lc--x lc--n"><div class="lc__head">%s<h3 class="lc__t">%s</h3></div><p class="lc__what">%s</p><p class="lc__to"><span class="tag">%s</span></p></article>'
-                     % (svg_cells(it.get('glyph'), 5, 'glyph'), esc(it['title']), esc(it['what']), esc(it['state'])))
+            o.append('<article class="lc lc--x lc--n acc" id="%s" style="%s"><div class="lc__head">%s<h3 class="lc__t">%s</h3></div><p class="lc__what">%s</p><p class="lc__to"><span class="tag">%s</span></p></article>'
+                     % (esc(it.get('slug') or it['title']), esc(';'.join(x for x in ('--acc-l:%s' % it['accent'] if it.get('accent') else '', '--acc-d:%s' % it['accent_dark'] if it.get('accent_dark') else '') if x)), svg_cells(it.get('glyph'), 5, 'glyph'), esc(it['title']), esc(it['what']), esc(it['state'])))
         o.append('</div></section>')
     x = d['experiments']
     exps = [by[s] for s in x['slugs'] if s in by]

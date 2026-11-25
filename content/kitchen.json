@@ -200,7 +200,7 @@
    "XXXXX"
   ],
   "status": "prototype",
-  "status_note": "Public on GitHub: a command line with 36 tests, and a composer where Kev-4B builds a landing page section by section. A fine-tune raised section-order accuracy from 0.35 to 0.85; a TF-IDF baseline still wins overall (0.836 vs 0.750).",
+  "status_note": "Public on GitHub: a composer where Kev-4B builds a landing page section by section. A fine-tune raised section-order accuracy from 0.35 to 0.85; a TF-IDF baseline still wins overall (0.836 vs 0.750).",
   "oneliner": "Answers an agent's multiple-choice questions fast and says how sure it is.",
   "role": "I wrote the intent, run the experiments, and studied what my earlier classifier attempts got wrong.",
   "when": "2026-10",
@@ -300,7 +300,7 @@
    {
     "label": "tests",
     "value": "804",
-    "source": "napkin docs/progress.md:237: suite at the Oct 30 merge, 799 pass, 5 skipped"
+    "source": "napkin docs/progress.md:237, read 2026-11-24: suite at the 2026-10-30 merge, 804 tests, 799 pass, 5 skipped. Not recounted on current main: the suite did not finish in a 400 s run."
    },
    {
     "label": "files on main",

@@ -7,6 +7,7 @@ packs, the cover plate draws itself, the specimen cycles faces and the schedule 
 
 Data, all read here and nowhere else:
   content/panel.json             the tiles: order, result lines, the lmr packing example, the vaasf schedule rows
+  content/ledger.json            the measurements ledger under the tiles (ledger()): groups, rows, numbers, answers, sources
   content/recipes.json           the eleven 3060-recipes rows, for the lead tile's bar chart
   content/evidence.json          the evidence strip under the index (render_evidence)
   lab/lab.json                   counted for the Lab line
@@ -173,6 +174,8 @@ def compare(c):
 
 
 def anime_body(t, R):
+    a, _, b = t['caption'].partition('. ')   # phones show the first sentence only (the tile height guide)
+    cap = esc(a + '.') + ('<span class="cap-x"> %s</span>' % esc(b) if b else '')
     days, mx = R['days'], max(d['runs'] for d in R['days'])
     cells, i = [], 0
     for k, d in enumerate(days):
@@ -203,7 +206,7 @@ def anime_body(t, R):
         '<dl class="ro-cells"><div><dt>succeeded</dt><dd data-count="%d">%s</dd></div><div><dt>CUDA OOM</dt><dd>%d</dd></div><div><dt>GPU hours</dt><dd>%s</dd></div></dl>'
         '<p class="ro-k ro-vk"><span>peak VRAM</span><span><b>%s</b> / %s MiB</span></p>%s'
         '</div></div>'
-    ) % (compare(t['compare']), esc(t['caption']), dd,
+    ) % (compare(t['compare']), cap, dd,
          d0.strftime('%b %-d'), d1.strftime('%-d'), d1.year, R['runs'], n(R['runs']), spark,
          d0.strftime('%b %-d').upper(), datetime.date.fromisoformat(top['d']).strftime('%b %-d').upper(), n(top['runs']), n(top['peak_mib']), d1.strftime('%b %-d').upper(),
          R['succeeded'], n(R['succeeded']), R['cuda_oom'], R['gpu_hours'],
@@ -246,7 +249,7 @@ def ty_row(k, f, on=False):
             % (' on' if on else '', px, k + 1, esc(f['name']), esc((f.get('cats') or [''])[0]), f.get('glyphs') or '', esc(f['name']), esc(f.get('sample') or f['name'])))
 
 
-def type_body(t, fams, sauce, fonts_p):
+def type_body(t, fams, sauce, fonts_p, lib=None):
     W = 4   # rows in the window
     strip = ''.join('<i%s></i>' % (' class="on"' if k == 0 else (' class="w"' if k < W else '')) for k in range(len(fams)))
     lint = next((s['value'] for s in sauce.get('spec', []) if s['label'] == 'lint rules'), '')
@@ -256,10 +259,10 @@ def type_body(t, fams, sauce, fonts_p):
         '<div class="t-body ty" data-fams="%s">'
         '<p class="ro-k"><span>specimen · each face sets its own line</span><span class="ty-n"><b>01</b> / %d</span></p>'
         '<ol class="ty-rows">%s</ol>'
-        '<p class="ty-strip" aria-hidden="true">%s</p>'
+        '<p class="ty-strip" aria-hidden="true" style="grid-template-columns:repeat(%d,minmax(0,1fr))">%s</p>'
         '<p class="ro-k ty-sum"><span>%d families · %s glyphs drawn · OFL</span><span>secret sauce · %s lint rules</span></p>'
         '</div>'
-    ) % (esc(json.dumps(data)), len(fams), ''.join(ty_row(k, fams[k], k == 0) for k in range(W)), strip, len(fams), glyphs, lint)
+    ) % (esc(json.dumps(data)), len(fams), ''.join(ty_row(k, fams[k], k == 0) for k in range(W)), len(fams), strip, lib or len(fams), glyphs, lint)
 
 
 def vaasf_body(t):
@@ -290,8 +293,8 @@ def recipes_body(t, D):
         st = r.get('stock')
         bar = ('<i class="rc-s" style="width:%.2f%%"></i>' % (st / mx * 100) if st else '') + \
               '<i class="rc-t" style="left:%.2f%%;width:%.2f%%;--i:%d"></i>' % ((st or 0) / mx * 100, (r['decode'] - (st or 0)) / mx * 100, k)
-        lis.append('<li%s><span class="rc-m">%s <i>%s</i></span><span class="rc-b">%s</span><b>%g</b></li>'
-                   % (' class="on"' if r['id'] == t['focus'] else '', esc(r['name']), esc(r['params']), bar, r['decode']))
+        lis.append('<li%s><span class="rc-m">%s <i>%s</i></span><span class="rc-b">%s</span><b>%g</b>%s</li>'
+                   % (' class="on"' if r['id'] == t['focus'] else '', esc(r['name']), esc(r['params']), bar, r['decode'], '<span class="sr-only">, stock %g</span>' % st if st else ''))
     said = '; '.join('%s %s: %g tokens a second%s' % (r['name'], r['params'], r['decode'], (', stock %g' % r['stock']) if r.get('stock') else '') for r in rows)
     mp, c = D['map'], D['counts']
     parts = ''.join('<i class="rc-p%d" style="flex:%d"></i>' % (k, p[1]) for k, p in enumerate(mp['parts']))
@@ -301,7 +304,7 @@ def recipes_body(t, D):
     return (
         '<div class="t-body rc">'
         '<div class="rc-chart"><p class="ro-k"><span>decode, tokens a second</span><span class="rc-leg"><i class="rc-ks"></i>stock <i class="rc-kt"></i>my recipe</span></p>'
-        '<ol class="rc-rows" role="img" aria-label="%s">%s</ol>'
+        '<ol class="rc-rows" aria-label="%s">%s</ol>'
         '<p class="rc-axis" aria-hidden="true"><span>0</span><span>%d</span><span>%d tok/s</span></p></div>'
         '<div class="rc-ro" data-rows="%s">'
         '<p class="ro-k"><span>recipes</span><span>one RTX 3060, %d GB</span></p>'
@@ -311,7 +314,7 @@ def recipes_body(t, D):
         '<p class="ro-k ro-vk"><span>%s</span></p>'
         '<div class="rc-map" aria-hidden="true">%s</div><p class="rc-mapl">%s</p>'
         '</div></div>'
-    ) % (esc('Decode speed of eleven recipes. ' + said), ''.join(lis), mx // 2, mx, esc(json.dumps(data)), D['vram_gb'], len(rows), len(rows),
+    ) % (esc('Decode speed of eleven recipes, tokens a second'), ''.join(lis), mx // 2, mx, esc(json.dumps(data)), D['vram_gb'], len(rows), len(rows),
          esc(rc_line(foc)), c['findings'], c['merged'], c['skills'], esc(mp['label']), parts, leg)
 
 
@@ -354,6 +357,65 @@ def lab_text(root):
     return 'Lab: %d projects in progress, %d model studies, %d finished experiments' % (a, b, c)
 
 
+# ---------- the measurements ledger: one row per question tested (content/ledger.json) ----------
+MARKS = {   # 5x5 answer marks: filled is yes, a cross is no, hollow is still open
+    'held': ['XXXXX', 'XXXXX', 'XXXXX', 'XXXXX', 'XXXXX'],
+    'open': ['XXXXX', 'X...X', 'X...X', 'X...X', 'XXXXX'],
+    'no':   ['X...X', '.X.X.', '..X..', '.X.X.', 'X...X'],
+}
+VERDICT = {'held': 'yes', 'open': 'open', 'no': 'no'}
+
+
+def led_fig(r):
+    """The row's small figure, drawn from the same numbers the row prints: a before/after pair on one scale, or a
+    part of a whole. Rows with a single number have none."""
+    W = 120
+    if r.get('pair'):
+        a, b = r['pair'][0], r['pair'][1]; mx = max(a, b)
+        wa, wb = max(2, round(a / mx * W)), max(2, round(b / mx * W))
+        return ('<svg class="led-fig" viewBox="0 0 %d 16" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">'
+                '<rect class="was" x="0" y="1" width="%d" height="5"/><rect class="now" x="0" y="10" width="%d" height="5"/></svg>' % (W, wa, wb))
+    if r.get('of'):
+        a, b = r['of']; w = max(2, round(a / b * W))
+        return ('<svg class="led-fig" viewBox="0 0 %d 16" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">'
+                '<rect class="trk" x="0" y="5" width="%d" height="6"/><rect class="now" x="0" y="5" width="%d" height="6"/></svg>' % (W, W, w))
+    return '<span class="led-fig"></span>'
+
+
+def ledger(root, by, k):
+    f = root / 'content' / 'ledger.json'
+    if not f.exists():
+        return ''
+    L = json.loads(f.read_text())
+    rows = [r for g in L['groups'] for r in g['rows']]
+    cnt = collections.Counter(r['verdict'] for r in rows)
+    tally = ''.join('<span class="led-vd led-vd--%s">%s<b>%d</b> %s</span>' % (v, glyph(MARKS[v], 'led-m'), cnt[v], VERDICT[v]) for v in ('held', 'no', 'open') if cnt[v])
+    o = ['<section class="led" id="measurements" aria-labelledby="led-h">',
+         '<div class="t-head">%s<h2 class="t-name" id="led-h">%s</h2><span class="t-n">%02d</span></div>' % (glyph(L['glyph']), esc(L['name']), k),
+         '<p class="t-res">%s</p>' % esc(L['result']),
+         '<div class="led-top"><p class="led-tally"><span><b>%d</b> questions</span>%s</p></div>' % (len(rows), tally),
+         '<p class="led-cols" aria-hidden="true"><span>project</span><span>question</span><span>measured</span><span>%s</span><span>answer</span></p>' % esc(L['fig_key'])]
+    for g in L['groups']:
+        p = by.get(g['slug'], {})
+        m = json.loads((root / 'previews' / g['slug'] / 'meta.json').read_text()) if (root / 'previews' / g['slug'] / 'meta.json').exists() else {}
+        g = dict(g, accent=g.get('accent') or m.get('accent'), accent_dark=g.get('accent_dark') or m.get('accent_dark'))
+        o.append('<div class="led-grp acc" style="%s">' % esc(';'.join(x for x in ('--acc-l:%s' % g['accent'] if g.get('accent') else '', '--acc-d:%s' % g['accent_dark'] if g.get('accent_dark') else '') if x)))
+        o.append('<h3 class="led-p"><a href="%s">%s<span class="led-pn">%s</span></a><span class="led-pk">%s</span></h3>'
+                 % (esc(g['href']), glyph(g.get('glyph') or p.get('glyph')), esc(g['name']), esc(g['kind'])))
+        o.append('<ol class="led-rows">')
+        for r in g['rows']:
+            o.append(
+                '<li class="led-r"><a href="%s"><span class="led-q">%s</span>'
+                '<span class="led-v"><b>%s</b><i>%s</i></span>'
+                '<span class="led-f">%s<i>%s</i></span>'
+                '<span class="led-vd led-vd--%s">%s<span><span class="sr-only">%s: </span>%s</span></span>%s</a></li>'
+                % (esc(r.get('href') or g['href']), esc(r['q']), esc(r['v']), '', led_fig(r), esc(r.get('cmp', '')),
+                   r['verdict'], glyph(MARKS[r['verdict']], 'led-m'), VERDICT[r['verdict']].capitalize(), esc(r['note']), parrow()))
+        o.append('</ol></div>')
+    o.append('</section>')
+    return '\n'.join(o)
+
+
 def render(root, ps):
     cfg = json.loads((root / 'content' / 'panel.json').read_text())
     R = json.loads((root / 'content' / 'runlog.json').read_text())
@@ -361,6 +423,8 @@ def render(root, ps):
     fams = json.loads((root / 'fonts' / 'files' / 'families.json').read_text())
     by = {p['slug']: p for p in ps}
     meta = lambda s: json.loads((root / 'previews' / s / 'meta.json').read_text()) if (root / 'previews' / s / 'meta.json').exists() else {}
+    lib = len(fams)   # the library's size, for the '16 families' line
+    fams = [f for f in fams if f['name'] not in cfg.get('specimen_skip', [])]   # faces kept out of the home specimen and name scramble
     faces = [f['name'] for f in fams if not f.get('grid')] or None
     out = ['\n<ol class="pnl">']
     for k, t in enumerate(cfg['tiles'], 1):
@@ -370,7 +434,7 @@ def render(root, ps):
         elif s == 'selfheal': body = selfheal_body(t)
         elif s == 'lmr': body = lmr_body(t)
         elif s == 'tasty_tunez': body = tasty_body(songs)
-        elif s == 'fonts': body = type_body(t, fams, by.get('secret-sauce', {}), p)
+        elif s == 'fonts': body = type_body(t, fams, by.get('secret-sauce', {}), p, lib)
         else: body = vaasf_body(t)
         # the tile's one link is its name, stretched over the tile (.t-link::after), so a reader hears the name and the
         # result, not every number in the tile; a control of its own (the previz wipe) sits above the stretch
@@ -380,6 +444,7 @@ def render(root, ps):
             % (s, ' has-l' if s in ('tasty_tunez', 'selfheal', 'vaasf') else '', s, style_vars(m), esc(' '.join(m.get('fonts') or [])),
                lead, head(p, t, k, faces if s == 'fonts' else None), res(t), body, '</div>'))
     out.append('</ol>')
+    out.append(ledger(root, by, len(cfg['tiles']) + 1))
     lab = cfg['lab']
     out.append('<p class="lab-line"><a href="%s"><span>%s</span>%s</a></p>\n' % (esc(lab['href']), esc(lab_text(root)), parrow()))
     return '\n'.join(out)

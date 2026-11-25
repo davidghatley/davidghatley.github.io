@@ -1,0 +1,260 @@
+{
+ "_about": "The measurements ledger on the home page (panel.py ledger()). One row per question tested. verdict: held | no | open. pair = [before, after] drawn on one scale; of = [part, whole]. Every row names its source. In this variant the tiles above already show each project's headline number, so the rows here ask a different question from the tile.",
+ "name": "measurements",
+ "glyph": [
+  "X....",
+  "X...X",
+  "X.X.X",
+  "X.X.X",
+  "XXXXX"
+ ],
+ "result": "Each row is one question I tested, the number I got and what it means. Results that came out negative or open stay in.",
+ "fig_key": "compared with",
+ "groups": [
+  {
+   "slug": "3060-recipes",
+   "name": "3060-recipes",
+   "kind": "public · MIT",
+   "href": "case/3060-recipes/",
+   "rows": [
+    {
+     "q": "Does a model 21 times the size of the card still answer?",
+     "v": "21x",
+     "cmp": "257 GB on a 12 GB card",
+     "of": [
+      12,
+      257
+     ],
+     "verdict": "held",
+     "note": "at 4.6 to 5.0 tok/s, read from NVMe",
+     "source": "deepseek-v41-strata/recipe.json weights.size_gb 257; 257 / 12 = 21.4"
+    },
+    {
+     "q": "Does a drafter model that speeds up answers leave prompt reading alone?",
+     "v": "3,031",
+     "u": "tok/s",
+     "cmp": "tok/s · 4,890 stock",
+     "pair": [
+      4890,
+      3031
+     ],
+     "verdict": "no",
+     "note": "prefill 38% slower",
+     "source": "README.md recipe table, nemotron-bolt-e4b prefill at 8k"
+    },
+    {
+     "q": "Do smaller quantised experts decode faster?",
+     "v": "54.8",
+     "u": "tok/s",
+     "cmp": "tok/s · 58.5 at Q4",
+     "pair": [
+      58.5,
+      54.8
+     ],
+     "verdict": "no",
+     "note": "6% slower",
+     "source": "findings/smaller-expert-quants-dont-speed-cpu-decode.md"
+    }
+   ]
+  },
+  {
+   "slug": "selfheal",
+   "name": "selfheal",
+   "kind": "public · MIT",
+   "href": "case/selfheal/",
+   "rows": [
+    {
+     "q": "Does git history predict a future token better than one snapshot?",
+     "v": "0.58",
+     "cmp": "AUC · snapshot 0.71",
+     "pair": [
+      0.712,
+      0.578
+     ],
+     "verdict": "no",
+     "note": "history alone is near chance",
+     "source": "selfheal share/claims.json multi_heldout_time 0.578, multi_heldout_snapshot 0.712"
+    },
+    {
+     "q": "Do tokens arrive one at a time?",
+     "v": "50/73",
+     "cmp": "arrived in batches",
+     "of": [
+      50,
+      73
+     ],
+     "verdict": "no",
+     "note": "teams codify when they rebuild a scale",
+     "source": "share/claims.json multi_scale_event_positives, multi_positives"
+    },
+    {
+     "q": "Do coding agents beat a purpose-built model on the whole task?",
+     "v": "96.9%",
+     "cmp": "my model 89.7%",
+     "pair": [
+      89.7,
+      96.9
+     ],
+     "verdict": "held",
+     "note": "on a synthetic benchmark",
+     "source": "share/claims.json agent_opus_action_acc 0.969, synth_model_action_acc 0.897"
+    }
+   ]
+  },
+  {
+   "slug": "lmr",
+   "name": "lmr",
+   "kind": "public · MIT",
+   "href": "case/lmr/",
+   "rows": [
+    {
+     "q": "Given perfect evidence, does the 1.5B model get the answer?",
+     "v": "14.6%",
+     "cmp": "exact match",
+     "of": [
+      146,
+      1000
+     ],
+     "verdict": "no",
+     "note": "the generator is the limit now",
+     "source": "content/lmr.json spec: generator floor report, 137 analysable questions"
+    },
+    {
+     "q": "Does a reranker four times the size help more?",
+     "v": "+1",
+     "cmp": "paragraph · 3.9x the weights",
+     "verdict": "no",
+     "note": "the 17M reranker is enough",
+     "source": "content/lmr.json body: the 68M reranker added one paragraph for 3.9 times the weights"
+    }
+   ]
+  },
+  {
+   "slug": "nibble",
+   "name": "nibble",
+   "kind": "public",
+   "href": "lab/#nibble",
+   "rows": [
+    {
+     "q": "Can a small fine-tune teach a 4B model a page-layout rule?",
+     "v": "0.85",
+     "cmp": "0.35 before",
+     "pair": [
+      0.348,
+      0.846
+     ],
+     "verdict": "held",
+     "note": "the rule it aimed at is fixed",
+     "source": "nibble experiments/001-shadcn-picker/README.md, 114 held-out prompts"
+    },
+    {
+     "q": "Does the tuned model beat a word-count baseline overall?",
+     "v": "0.750",
+     "cmp": "baseline 0.836",
+     "pair": [
+      0.836,
+      0.75
+     ],
+     "verdict": "no",
+     "note": "TF-IDF still wins",
+     "source": "nibble experiments/001-shadcn-picker/README.md, 3,402 questions"
+    }
+   ]
+  },
+  {
+   "slug": "kvoracle",
+   "name": "kvoracle",
+   "kind": "private study",
+   "href": "lab/#kvoracle",
+   "glyph": [
+    "XXXXX",
+    "X.X.X",
+    "XXX.X",
+    "X...X",
+    "XXXXX"
+   ],
+   "accent": "#7a5a12",
+   "accent_dark": "#e0b75a",
+   "rows": [
+    {
+     "q": "Cut the KV cache to 10%: does the best eviction rule lose the needle?",
+     "v": "0.945",
+     "cmp": "of an oracle's attention",
+     "of": [
+      945,
+      1000
+     ],
+     "verdict": "no",
+     "note": "SnapKV matches the oracle",
+     "source": "kvoracle docs/results.md, needle task, Qwen2.5-7B; RESEARCH.md P2 refuted"
+    },
+    {
+     "q": "Does keeping most of the attention keep the answer?",
+     "v": "0/10",
+     "cmp": "needles, 0.77 to 0.88 kept",
+     "verdict": "no",
+     "note": "attention kept is the wrong measure",
+     "source": "kvoracle RESEARCH.md verdict table: LRU, StreamingLLM, H2O at 5 to 10% budget"
+    }
+   ]
+  },
+  {
+   "slug": "small-model-lab",
+   "name": "small-model-lab",
+   "kind": "private study",
+   "href": "lab/#small-model-lab",
+   "glyph": [
+    "XXX..",
+    "X.X..",
+    "XXX.X",
+    "...XX",
+    "..XXX"
+   ],
+   "accent": "#8a3d1c",
+   "accent_dark": "#f0a27c",
+   "rows": [
+    {
+     "q": "Does training on a local judge's picks make a 7B coder's pages better?",
+     "v": "0.78",
+     "cmp": "blind win rate, 50 briefs",
+     "of": [
+      78,
+      100
+     ],
+     "verdict": "open",
+     "note": "wins, but pages converge on one template",
+     "source": "small-model-lab LEDGER.md E2 round 1: blind judge 0.78 [0.66, 0.88]; audit r1"
+    }
+   ]
+  },
+  {
+   "slug": "merge-lab",
+   "name": "merge-lab",
+   "kind": "private study",
+   "href": "lab/#merge-lab",
+   "glyph": [
+    "X...X",
+    ".X.X.",
+    "..X..",
+    "..X..",
+    "..X.."
+   ],
+   "accent": "#3d5a2a",
+   "accent_dark": "#a5cf86",
+   "rows": [
+    {
+     "q": "Do clever data selectors beat a random 10% for fine-tuning?",
+     "v": "0.974",
+     "cmp": "random · influence 0.557",
+     "pair": [
+      0.557,
+      0.974
+     ],
+     "verdict": "open",
+     "note": "influence picking loses; study still running",
+     "source": "merge-lab results/study_b/tables.md, sentiment, share of the full fine-tune recovered, 3 seeds"
+    }
+   ]
+  }
+ ]
+}

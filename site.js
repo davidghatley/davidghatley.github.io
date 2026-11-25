@@ -605,7 +605,7 @@
 
   // the dossier: one header, the same structure on every case page that has `decisions` in its content.
   // Left the finished work (content `work`, else the hero), right a compact sheet: title, one-line result,
-  // my decisions and the one thing I changed from the AI's output, what it's built with, outputs, status, links.
+  // my decisions and the one thing I changed, what it's built with, outputs, status, links.
   // The project's case.js renders below it as the deep dive. Text David hasn't confirmed carries data-draft.
   var OPENS = { 'anime-pipeline': 1, lmr: 0, tasty_tunez: 0, fonts: 0, '3060-recipes': 0, selfheal: 0 };
   var TILE_FACE = { 'anime-pipeline': 1, tasty_tunez: 1 };   // these titles stay in their home tile's face: nothing to step into
@@ -668,7 +668,7 @@
     if (dc.items && dc.items.length) {
       var dv = el('div', 'dos__dec'); dv.appendChild(el('h2', 'dos__k', 'My decisions'));
       var ul = el('ul'); dc.items.forEach(function (t) { ul.appendChild(dr(el('li', '', esc(t)), dc.draft)); }); dv.appendChild(ul);
-      if (dc.changed) dv.appendChild(dr(el('p', 'dos__ai', '<b>' + esc(dc.changed_label || 'Changed from the AI.') + '</b> ' + esc(dc.changed)), dc.draft));
+      if (dc.changed) dv.appendChild(dr(el('p', 'dos__ai', '<b>' + esc(dc.changed_label || 'What I changed.') + '</b> ' + esc(dc.changed)), dc.draft));
       s.appendChild(dv);
     }
     // one quiet foot: status, then when and what it's built with on one mono line

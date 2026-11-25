@@ -6,7 +6,7 @@ const CSS = `
 .pv-selfheal *{box-sizing:border-box}
 .pv-selfheal .k{margin:0;font:500 12px/16px var(--font-mono);letter-spacing:.8px;text-transform:uppercase;color:var(--ink-muted)}
 .pv-selfheal .tabs{display:flex;gap:8px;flex-wrap:wrap}
-.pv-selfheal button{font:500 12px/16px var(--font-mono);color:var(--ink);background:transparent;border:1px solid var(--ink);padding:6px 10px;cursor:pointer;border-radius:0}
+.pv-selfheal button{font:500 12px/16px var(--font-mono);color:var(--ink);background:transparent;border:1px solid var(--ink);padding:8px 12px;cursor:pointer;border-radius:0}
 .pv-selfheal button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .pv-selfheal button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .pv-selfheal .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}

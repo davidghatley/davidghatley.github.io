@@ -5,7 +5,7 @@ const CSS = `
 .cs-selfheal *{box-sizing:border-box}
 .cs-selfheal h2{margin:48px 0 8px;font:500 12px/16px var(--font-mono);letter-spacing:.8px;text-transform:uppercase;color:var(--ink-muted);display:flex;gap:12px;align-items:baseline}
 .cs-selfheal h2 .n{font:400 16px/16px var(--font-pixel);color:var(--accent)}
-.cs-selfheal h2 .vd{margin-left:auto;font:500 12px/16px var(--font-mono);color:var(--paper);background:var(--ink);padding:0 6px}
+.cs-selfheal h2 .vd{margin-left:auto;font:500 12px/16px var(--font-mono);color:var(--paper);background:var(--ink);padding:0 8px}
 .cs-selfheal h2:first-child{margin-top:0}
 .cs-selfheal p{margin:0 0 16px;max-width:70ch}
 .cs-selfheal .hero{margin:16px 0 0}
@@ -21,8 +21,8 @@ const CSS = `
 .cs-selfheal .bars b{white-space:nowrap;font:400 16px/20px var(--font-pixel);color:var(--ink);text-align:right;-webkit-font-smoothing:none}
 .cs-selfheal .tw{overflow-x:auto;margin-top:8px}
 .cs-selfheal table{border-collapse:collapse;width:100%;min-width:560px;font:400 13px/20px var(--font-sans)}
-.cs-selfheal th{font:500 12px/16px var(--font-mono);letter-spacing:.8px;text-transform:uppercase;color:var(--ink-muted);text-align:left;padding:6px 12px 6px 0;border-bottom:2px solid var(--ink);border-top:1px solid var(--ink)}
-.cs-selfheal td{padding:6px 12px 6px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.cs-selfheal th{font:500 12px/16px var(--font-mono);letter-spacing:.8px;text-transform:uppercase;color:var(--ink-muted);text-align:left;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink);border-top:1px solid var(--ink)}
+.cs-selfheal td{padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .cs-selfheal td.v{font:400 16px/20px var(--font-pixel);-webkit-font-smoothing:none}
 .cs-selfheal td.s{font:400 12px/16px var(--font-mono);color:var(--ink-muted)}
 @media(max-width:560px){.cs-selfheal .bars div{grid-template-columns:minmax(0,1fr) 72px}.cs-selfheal .bars div>span:first-child{grid-column:1/-1}}

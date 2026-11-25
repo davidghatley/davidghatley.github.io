@@ -14,8 +14,8 @@ const CSS = `
 .cs-3060 .hero{margin:16px 0 0}
 .cs-3060 .tw{overflow-x:auto;margin-top:8px}
 .cs-3060 table{border-collapse:collapse;width:100%;min-width:640px;font:400 13px/20px var(--font-sans);font-variant-numeric:tabular-nums}
-.cs-3060 th{font:500 12px/16px var(--font-mono);letter-spacing:.8px;text-transform:uppercase;color:var(--ink-muted);text-align:left;padding:6px 12px 6px 0;border-bottom:2px solid var(--ink);border-top:1px solid var(--ink)}
-.cs-3060 td{padding:6px 12px 6px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.cs-3060 th{font:500 12px/16px var(--font-mono);letter-spacing:.8px;text-transform:uppercase;color:var(--ink-muted);text-align:left;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink);border-top:1px solid var(--ink)}
+.cs-3060 td{padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .cs-3060 td.v{font:400 16px/20px var(--font-pixel);white-space:nowrap;-webkit-font-smoothing:none}
 .cs-3060 td.s{font:400 12px/16px var(--font-mono);color:var(--ink-muted)}
 .cs-3060 td.g{color:var(--accent);font:500 12px/20px var(--font-mono)}
