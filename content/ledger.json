@@ -271,7 +271,7 @@
    "href": "case/system-one-mini/",
    "rows": [
     {
-     "q": "Does a 66M-parameter decision model trained on generated data read new wording?",
+     "q": "Did the first 66M-parameter decision model, trained on generated data, read new wording?",
      "v": "44.51%",
      "cmp": "accuracy, 97.19% confident",
      "of": [
@@ -279,7 +279,7 @@
       10000
      ],
      "verdict": "no",
-     "note": "confidently wrong on new wording",
+     "note": "confidently wrong; the released model reaches 86.25% on a later final test",
      "source": "system-one-mini reports/v0.md: linguistic split, raw, 44.51% accuracy, 97.19% mean confidence; 66,375,184 parameters"
     }
    ]
