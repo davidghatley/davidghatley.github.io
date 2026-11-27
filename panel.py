@@ -7,6 +7,7 @@ packs, the cover plate draws itself, the specimen cycles faces and the schedule 
 
 Data, all read here and nowhere else:
   content/panel.json             the tiles: order, result lines, the lmr packing example, the vaasf schedule rows
+  content/models.json            the model-work section above the tiles (render_models)
   content/ledger.json            the measurements ledger under the tiles (ledger()): groups, rows, numbers, answers, sources
   content/recipes.json           the eleven 3060-recipes rows, for the lead tile's bar chart
   content/evidence.json          the evidence strip under the index (render_evidence)
@@ -347,6 +348,40 @@ def render_evidence(root):
     lis = ''.join('<li><b class="ev__n">%s</b><span class="ev__t">%s</span><a class="ev__a" href="%s" target="_blank" rel="noopener">%s<span aria-hidden="true"> ↗</span></a></li>'
                   % (esc(i['n']), esc(i['text']), esc(i['url']), esc(i['link'])) for i in E['items'])
     return '\n<h2 class="h2">%s</h2>\n<ul class="ev__list">%s</ul>\n' % (esc(E['title']), lis)
+
+
+def render_models(root, ps):
+    """The model-work section above the tiles (content/models.json): one row per training or optimisation project, each
+    with what was built, the stack, its numbers against their baselines and one outbound link."""
+    M = json.loads((root / 'content' / 'models.json').read_text())
+    by = {p['slug']: p for p in ps}
+    L = json.loads((root / 'content' / 'ledger.json').read_text())
+    lg = {g['slug']: g for g in L['groups']}
+    lab = {it.get('slug'): it for it in json.loads((root / 'lab' / 'lab.json').read_text()).get('research', {}).get('items', [])}
+    o = ['\n<div class="t-head">%s<h2 class="t-name" id="mw-h">%s</h2></div>' % (glyph(M['glyph']), esc(M['name'])),
+         '<p class="t-res">%s</p>' % esc(M['result']), '<ol class="mw-list">']
+    for it in M['items']:
+        s = it['slug']; p = by.get(s, {}); g = lg.get(s, {}); x = lab.get(s, {})
+        mp = root / 'previews' / s / 'meta.json'
+        m = json.loads(mp.read_text()) if mp.exists() else {}
+        acl = it.get('accent') or g.get('accent') or x.get('accent') or m.get('accent')
+        acd = it.get('accent_dark') or g.get('accent_dark') or x.get('accent_dark') or m.get('accent_dark')
+        st = ';'.join(v for v in ('--acc-l:%s' % acl if acl else '', '--acc-d:%s' % acd if acd else '') if v)
+        gl = it.get('glyph') or g.get('glyph') or x.get('glyph') or p.get('glyph')
+        lk = it['link']
+        nums = ''.join('<li class="mw-x"><b>%s</b><span class="mw-c">%s%s</span></li>'
+                       % (esc(n['v']), led_fig(n) if n.get('pair') else '', esc(n['cmp'])) for n in it['nums'])
+        note = '<p class="mw-note">%s</p>' % esc(it['note']) if it.get('note') else ''
+        o.append(
+            '<li class="mw-r acc" id="m-%s" style="%s">'
+            '<h3 class="mw-p">%s<span class="mw-pn">%s</span></h3>'
+            '<a class="mw-a" href="%s" target="_blank" rel="noopener">%s<span aria-hidden="true"> ↗</span></a>'
+            '<div class="mw-b"><p class="mw-what">%s</p><p class="mw-stk">%s</p>%s</div>'
+            '<ul class="mw-nums">%s</ul></li>'
+            % (esc(s), esc(st), glyph(gl), esc(s), esc(lk['url']), esc(lk['label']),
+               esc(it['what']), esc(it['stack']), note, nums))
+    o.append('</ol>\n')
+    return '\n'.join(o)
 
 
 def lab_text(root):

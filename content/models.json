@@ -1,0 +1,100 @@
+{
+ "_about": "The model-work section on the home page (panel.py render_models), above the work tiles. One entry per project: what was built, the stack, one or two numbers each with its baseline, and a link. Every number is copied from the named source; glyphs and accents come from ledger.json, lab/lab.json or previews/<slug>/meta.json when not set here.",
+ "name": "model work",
+ "glyph": [
+  "X....",
+  "X....",
+  ".X...",
+  "..X..",
+  "...XX"
+ ],
+ "result": "Models I trained, post-trained, distilled or tuned for serving. All on one RTX 3060 12 GB. Code and write-ups are public.",
+ "items": [
+  {
+   "slug": "small-model-lab",
+   "what": "A DPO design loop: a 7B coder writes landing pages, open vision judges pick the better page of each pair, and the coder trains on the picks.",
+   "stack": "Qwen2.5-Coder-7B-Instruct, vLLM, Unsloth, TRL (DPO, QLoRA r16)",
+   "nums": [
+    {
+     "v": "0.93",
+     "cmp": "win rate over the base model after round 1, judged by a model never used in training; round 0 was 0.71",
+     "pair": [0.708, 0.926],
+     "source": "small-model-lab LEDGER.md E2: imajev-9b round 0 0.708 [0.62, 0.80], round 1 0.926 [0.87, 0.97]"
+    }
+   ],
+   "note": "An audit traced about 11 points of round 1 to one page template the judges liked.",
+   "link": {"label": "Code and ledger", "url": "https://github.com/davidghatley/small-model-lab"}
+  },
+  {
+   "slug": "looped-needle",
+   "what": "Fine-tuned Needle 3 (121M) for tool calls, then distilled it into plain and looped students: 14 models trained in JAX.",
+   "stack": "JAX, Flax, Optax, Toucan-1.5M",
+   "nums": [
+    {
+     "v": "51.2%",
+     "cmp": "tool calls exactly right on servers held out of training; untuned 13.7%",
+     "pair": [13.7, 51.2],
+     "source": "looped-needle README.md table: untuned Needle 3 13.7, teacher 20 layers 51.2, 600 held-out test rows"
+    },
+    {
+     "v": "+2.7",
+     "cmp": "points for a 12-layer student with its middle block run twice, against its plain twin [1.5, 3.8]",
+     "source": "looped-needle README.md headline: +2.7, 95% interval [1.5, 3.8], two seeds pooled"
+    }
+   ],
+   "link": {"label": "Code and report", "url": "https://github.com/davidghatley/looped-needle"}
+  },
+  {
+   "slug": "kvoracle",
+   "what": "A pre-registered study of five KV-cache eviction rules against a hindsight oracle, on Qwen2.5-7B with a patched attention forward.",
+   "stack": "PyTorch, Transformers, bitsandbytes NF4, chunked fp32-softmax attention",
+   "nums": [
+    {
+     "v": "10/10",
+     "cmp": "hidden numbers found by SnapKV with 10% of the cache; LRU, StreamingLLM and H2O found 0/10",
+     "pair": [0, 10],
+     "source": "kvoracle RESEARCH.md live needle table, 10% budget: SnapKV 1.0, LRU/StreamingLLM/H2O 0.0, 10 prompts"
+    },
+    {
+     "v": "0.945",
+     "cmp": "of the oracle's attention mass kept by SnapKV at that budget",
+     "source": "kvoracle RESEARCH.md verdict P2: SnapKV 0.945 at 10%"
+    }
+   ],
+   "link": {"label": "Code and write-up", "url": "https://github.com/davidghatley/kvoracle"}
+  },
+  {
+   "slug": "3060-recipes",
+   "what": "Measured serving recipes for eleven models, up to a 257 GB MoE, on a 12 GB card: experts in RAM, expert caches, KV quantisation, drafters, patched llama.cpp builds.",
+   "stack": "llama.cpp (patches and PR builds), Strata, GGUF and EXL3 quants, own bench harness",
+   "nums": [
+    {
+     "v": "1,708",
+     "cmp": "tok/s prefill for Flint 40B MoE at 128k context; stock flags 329",
+     "pair": [329, 1708],
+     "source": "3060-recipes README.md table, flint: prefill 1,708 tok/s (stock 329)"
+    },
+    {
+     "v": "58.8",
+     "cmp": "tok/s decode for the same model; stock 48.2",
+     "source": "3060-recipes README.md table, flint: decode 58.8 tok/s (stock 48.2)"
+    }
+   ],
+   "link": {"label": "Recipes and findings", "url": "https://github.com/davidghatley/3060-recipes"}
+  },
+  {
+   "slug": "system-one-mini",
+   "what": "A 69M-parameter DistilBERT with five decision heads, trained on a synthetic dataset from my own generator and released with that data.",
+   "stack": "PyTorch, Transformers, DistilBERT, deterministic data generator",
+   "nums": [
+    {
+     "v": "86.25%",
+     "cmp": "accuracy on a final test in wording written after the model was chosen; logistic regression 45.45%",
+     "pair": [45.45, 86.25],
+     "source": "huggingface.co/DavidHatley/system-one-mini model card: final test macro accuracy 86.25% [85.48, 86.97]; logistic regression baseline 45.45%"
+    }
+   ],
+   "link": {"label": "Model and data on Hugging Face", "url": "https://huggingface.co/DavidHatley/system-one-mini"}
+  }
+ ]
+}

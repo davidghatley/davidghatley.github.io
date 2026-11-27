@@ -4,7 +4,8 @@
   python3 build.py
 
 What it writes (all at the repo root, all committed; GitHub Pages still serves the repo as-is):
-  index.html         the instrument panel and the measurements ledger between <!-- build:work --> markers inside
+  index.html         the model-work section between <!-- build:models --> markers (panel.py render_models, from
+                     content/models.json), the instrument panel and the measurements ledger between <!-- build:work --> markers inside
                      #work (panel.py), and the evidence strip between <!-- build:evidence --> markers: seven tiles,
                      each one link, in their finished state, so crawlers and no-JS readers get the whole index;
                      site.js only adds motion
@@ -442,6 +443,7 @@ def main():
     write(ROOT / 'content' / 'runlog.json', panel.runlog_json(RUNLOG, ROOT / 'content' / 'runlog.json'))
     write(idx, between(idx.read_text(), 'work', panel.render(ROOT, ps)))
     write(idx, between(idx.read_text(), 'evidence', panel.render_evidence(ROOT)))
+    write(idx, between(idx.read_text(), 'models', panel.render_models(ROOT, ps)))
 
     tpl = (ROOT / 'case.html').read_text()
     slugs = [p['slug'] for p in ps]
