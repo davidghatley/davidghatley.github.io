@@ -280,8 +280,10 @@ def lab_page(ps):
                  % (key, key, key, esc(sec['title']), len(sec['items'])))
         o.append('<p class="lane__note">%s</p><div class="xgrid">' % esc(sec['note']))
         for it in sec['items']:
-            o.append('<article class="lc lc--x lc--n acc" id="%s" style="%s"><div class="lc__head">%s<h3 class="lc__t">%s</h3></div><p class="lc__what">%s</p><p class="lc__to"><span class="tag">%s</span></p></article>'
-                     % (esc(it.get('slug') or it['title']), esc(';'.join(x for x in ('--acc-l:%s' % it['accent'] if it.get('accent') else '', '--acc-d:%s' % it['accent_dark'] if it.get('accent_dark') else '') if x)), svg_cells(it.get('glyph'), 5, 'glyph'), esc(it['title']), esc(it['what']), esc(it['state'])))
+            stk = '<p class="lc__stk">%s</p>' % esc(it['stack']) if it.get('stack') else ''
+            lks = ''.join('<a class="lc__a" href="%s" target="_blank" rel="noopener">%s<span aria-hidden="true"> ↗</span></a>' % (esc(l['url']), esc(l['label'])) for l in it.get('links') or [])
+            o.append('<article class="lc lc--x lc--n acc" id="%s" style="%s"><div class="lc__head">%s<h3 class="lc__t">%s</h3></div><p class="lc__what">%s</p>%s<p class="lc__to"><span class="tag">%s</span>%s</p></article>'
+                     % (esc(it.get('slug') or it['title']), esc(';'.join(x for x in ('--acc-l:%s' % it['accent'] if it.get('accent') else '', '--acc-d:%s' % it['accent_dark'] if it.get('accent_dark') else '') if x)), svg_cells(it.get('glyph'), 5, 'glyph'), esc(it['title']), esc(it['what']), stk, esc(it['state']), lks))
         o.append('</div></section>')
     x = d['experiments']
     exps = [by[s] for s in x['slugs'] if s in by]

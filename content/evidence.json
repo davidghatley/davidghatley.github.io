@@ -10,6 +10,20 @@
    "source": "gh pr view 459 -R sybil-solutions/local-ai-registry: MERGED, mergedAt 2026-11-23T19:03:30Z"
   },
   {
+   "n": "14",
+   "text": "models trained for looped-needle, a tool-calling study in JAX: a teacher, plain and looped students, two seeds for the 12-layer core.",
+   "link": "looped-needle",
+   "url": "https://github.com/davidghatley/looped-needle",
+   "source": "looped-needle reports/status.json, tile 3: 14 trained models"
+  },
+  {
+   "n": "1",
+   "text": "model and its dataset on Hugging Face: system-one-mini, a 66M-parameter DistilBERT with five decision heads.",
+   "link": "DavidHatley/system-one-mini",
+   "url": "https://huggingface.co/DavidHatley/system-one-mini",
+   "source": "huggingface.co/api/models?author=DavidHatley; system-one-mini reports/v0.md: 66,375,184 parameters"
+  },
+  {
    "n": "16",
    "text": "public repositories on GitHub, not counting one fork.",
    "link": "github.com/davidghatley",

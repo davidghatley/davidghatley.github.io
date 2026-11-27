@@ -73,6 +73,10 @@
    {
     "label": "GitHub: system-one-mini",
     "url": "https://github.com/davidghatley/system-one-mini"
+   },
+   {
+    "label": "Hugging Face: model and dataset",
+    "url": "https://huggingface.co/DavidHatley/system-one-mini"
    }
   ],
   "hero": {

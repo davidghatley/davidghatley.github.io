@@ -1,5 +1,5 @@
 {
-  "intro": "This is what I'm building now, shown as it stands. A project moves to the index once it clears its demo bar, and the board shows how far each one has left to go. Below the board: private model studies with what they found, and the experiments that fed these tools.",
+  "intro": "This is what I'm building now, shown as it stands. A project moves to the index once it clears its demo bar, and the board shows how far each one has left to go. Below the board: model studies with what they found, and the experiments that fed these tools.",
   "groups": [
     {
       "id": "built",
@@ -273,8 +273,8 @@
     ]
   },
   "research": {
-    "title": "model research, private",
-    "note": "Studies on my one RTX 3060. The code is private. Each card says what was measured and what it showed.",
+    "title": "model research",
+    "note": "Studies on my one RTX 3060. Each card says what was measured and what it showed. merge-lab's code is still private.",
     "items": [
       {
         "title": "kvoracle",
@@ -290,7 +290,14 @@
         "source": "kvoracle RESEARCH.md:284-286, 373; Qwen2.5-7B-Instruct 4-bit, 10 prompts per task",
         "slug": "kvoracle",
         "accent": "#7a5a12",
-        "accent_dark": "#e0b75a"
+        "accent_dark": "#e0b75a",
+        "stack": "PyTorch, Transformers, bitsandbytes NF4, my own chunked fp32-softmax attention",
+        "links": [
+          {
+            "label": "Code and write-up",
+            "url": "https://github.com/davidghatley/kvoracle"
+          }
+        ]
       },
       {
         "title": "small-model-lab",
@@ -301,12 +308,42 @@
           "...XX",
           "..XXX"
         ],
-        "what": "A design loop: a 7B coder model writes landing pages, local vision judges pick the better of each pair, and DPO trains on the picks. After two rounds the judge preferred the tuned model 0.93 of the time. An audit showed why: one purple gradient went from 28% to 63% of pages. Round 2 is on hold.",
+        "what": "A design loop: a 7B coder model writes landing pages, local vision judges pick the better of each pair, and DPO trains on the picks. A judge never used in training preferred round 0 over the base model 0.71 of the time and round 1 0.93. An audit showed part of why: one purple gradient went from 28% to 63% of pages, worth about 11 points of round 1's win. Round 2 is on hold.",
         "state": "2 rounds done, audited · on hold",
         "source": "small-model-lab LEDGER.md:22-28; 1 seed, 1 sample per brief",
         "slug": "small-model-lab",
         "accent": "#8a3d1c",
-        "accent_dark": "#f0a27c"
+        "accent_dark": "#f0a27c",
+        "stack": "Qwen2.5-Coder-7B-Instruct, vLLM, Unsloth and TRL (DPO, QLoRA r16), open vision judges",
+        "links": [
+          {
+            "label": "Code and ledger",
+            "url": "https://github.com/davidghatley/small-model-lab"
+          }
+        ]
+      },
+      {
+        "title": "looped-needle",
+        "glyph": [
+          ".XXX.",
+          ".X.X.",
+          ".XXX.",
+          "..X..",
+          "..X.."
+        ],
+        "what": "Can a small model get deeper by running its middle block twice? I fine-tuned Cactus Needle 3 (121M parameters) for tool calls on Toucan-1.5M and trained 14 models: a 20-layer teacher, plain and looped 16-, 12- and 8-layer students, per-pass LoRA and distillation. On tools from servers held out of training, the looped 12-layer model makes 2.7 more correct calls per 100 than its plain twin (1.5 to 3.8, two seeds). The untuned model makes 13.7, the teacher 51.2.",
+        "state": "test sample scored · report next",
+        "source": "looped-needle NOTES.md held-out test, fixed 600-row sample; reports/status.json; 121,019,861 params",
+        "slug": "looped-needle",
+        "accent": "#1d6b5c",
+        "accent_dark": "#6cc9b2",
+        "stack": "JAX, Flax, Optax, Toucan-1.5M (Apache-2.0)",
+        "links": [
+          {
+            "label": "Code and notes",
+            "url": "https://github.com/davidghatley/looped-needle"
+          }
+        ]
       },
       {
         "title": "merge-lab",

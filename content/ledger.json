@@ -164,7 +164,7 @@
   {
    "slug": "kvoracle",
    "name": "kvoracle",
-   "kind": "private study",
+   "kind": "public · MIT",
    "href": "lab/#kvoracle",
    "glyph": [
     "XXXXX",
@@ -201,7 +201,7 @@
   {
    "slug": "small-model-lab",
    "name": "small-model-lab",
-   "kind": "private study",
+   "kind": "public",
    "href": "lab/#small-model-lab",
    "glyph": [
     "XXX..",
@@ -224,6 +224,63 @@
      "verdict": "open",
      "note": "wins, but pages converge on one template",
      "source": "small-model-lab LEDGER.md E2 round 1: blind judge 0.78 [0.66, 0.88]; audit r1"
+    }
+   ]
+  },
+  {
+   "slug": "looped-needle",
+   "name": "looped-needle",
+   "kind": "public",
+   "href": "lab/#looped-needle",
+   "glyph": [
+    ".XXX.",
+    ".X.X.",
+    ".XXX.",
+    "..X..",
+    "..X.."
+   ],
+   "accent": "#1d6b5c",
+   "accent_dark": "#6cc9b2",
+   "rows": [
+    {
+     "q": "Does running a 12-layer model's middle block twice call tools better on unseen servers?",
+     "v": "+2.7",
+     "cmp": "correct calls per 100, vs plain",
+     "verdict": "held",
+     "note": "real but modest; seeds +4.3 and +1.0",
+     "source": "looped-needle NOTES.md, held-out test, fixed 600-row sample: x2 vs plain, both seeds +2.7 [1.5, 3.8]"
+    },
+    {
+     "q": "Does the loop act like a deeper model?",
+     "v": "24%",
+     "cmp": "of the 12-to-16-layer loss gap",
+     "of": [
+      24,
+      100
+     ],
+     "verdict": "no",
+     "note": "plain layers do as well",
+     "source": "looped-needle NOTES.md, 2026-11-25 Round 3, validation loss"
+    }
+   ]
+  },
+  {
+   "slug": "system-one-mini",
+   "name": "system-one-mini",
+   "kind": "public",
+   "href": "case/system-one-mini/",
+   "rows": [
+    {
+     "q": "Does a 66M-parameter decision model trained on generated data read new wording?",
+     "v": "44.51%",
+     "cmp": "accuracy, 97.19% confident",
+     "of": [
+      4451,
+      10000
+     ],
+     "verdict": "no",
+     "note": "confidently wrong on new wording",
+     "source": "system-one-mini reports/v0.md: linguistic split, raw, 44.51% accuracy, 97.19% mean confidence; 66,375,184 parameters"
     }
    ]
   },
