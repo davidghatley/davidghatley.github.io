@@ -34,7 +34,7 @@
 <p>Most of the speed comes from where the weights live and a few flags. Flint is a 40B mixture-of-experts model with 23.4 GB of weights. The recipe keeps every routed expert in RAM and spends the freed VRAM on a cache of the hot ones. Decode went from 48.2 to 58.8 tokens a second, and prefill from 329 to 1,708, at a 128k context.</p>
 <p>I write down what I learn as findings, 38 so far, and each one cites the result lines behind it. Some are negative. Smaller expert quants did not speed up decode on the CPU. A health check was once answered by another server, so a run measured the wrong thing.</p>
 <p>The repo is made to be used by other people and by their agents. A JSON schema and a validator check every recipe and finding in CI. The site publishes llms.txt and recipes.json, and eight agent skills cover finding, running and submitting a recipe. The Flint recipe was merged into sybil-solutions/local-ai-registry on Nov 23, 2026.</p>
-<p>Everything is measured on one machine: an RTX 3060 12 GB, an i5-12500, 62 GB of RAM and an NVMe drive. Six of the eleven recipes do not have a recipe.json or a site page yet.</p>
+<p>Everything is measured on one machine: an RTX 3060 12 GB, an i5-12500, 62 GB of RAM and an NVMe drive. The measured speeds vary with the workload, context depth and placement described in each recipe.</p>
 <ul><li><a href="https://davidghatley.github.io/3060-recipes/">Live site</a></li><li><a href="https://github.com/davidghatley/3060-recipes">Code on GitHub</a></li><li><a href="https://github.com/sybil-solutions/local-ai-registry/pull/459">Merged pull request</a></li></ul>
 </div>
 <!-- /build:case --></main>

@@ -12,9 +12,9 @@
   ],
   "status": "software",
   "category": "software",
-  "status_note": "Public on GitHub. Scripts and skills are MIT; recipe text and findings are CC BY 4.0. Eleven recipes are in the README table. Five of them have a checked recipe.json and a page on the site so far.",
+  "status_note": "Public on GitHub. Scripts and skills are MIT; recipe text and findings are CC BY 4.0. All 15 measured recipes have validated metadata and build a recipe page.",
   "oneliner": "Measured recipes for running models far larger than 12 GB on one RTX 3060.",
-  "result": "Eleven measured recipes for running big models on one 12 GB RTX 3060. One is merged into another project's registry.",
+  "result": "Fifteen measured recipes for running big models on one 12 GB RTX 3060. One is merged into another project's registry.",
   "role": "I pick the model, work out the ceiling, run the controlled measurements and write up what worked and what did not.",
   "when": "2026-10 to 2026-11",
   "hero": {
@@ -60,8 +60,8 @@
   "spec": [
    {
     "label": "recipes",
-    "value": "11",
-    "source": "3060-recipes README table, read 2026-11-24"
+    "value": "15",
+    "source": "3060-recipes README.md:16-30"
    },
    {
     "label": "largest model",
@@ -123,7 +123,7 @@
    "Most of the speed comes from where the weights live and a few flags. Flint is a 40B mixture-of-experts model with 23.4 GB of weights. The recipe keeps every routed expert in RAM and spends the freed VRAM on a cache of the hot ones. Decode went from 48.2 to 58.8 tokens a second, and prefill from 329 to 1,708, at a 128k context.",
    "I write down what I learn as findings, 38 so far, and each one cites the result lines behind it. Some are negative. Smaller expert quants did not speed up decode on the CPU. A health check was once answered by another server, so a run measured the wrong thing.",
    "The repo is made to be used by other people and by their agents. A JSON schema and a validator check every recipe and finding in CI. The site publishes llms.txt and recipes.json, and eight agent skills cover finding, running and submitting a recipe. The Flint recipe was merged into sybil-solutions/local-ai-registry on Nov 23, 2026.",
-   "Everything is measured on one machine: an RTX 3060 12 GB, an i5-12500, 62 GB of RAM and an NVMe drive. Six of the eleven recipes do not have a recipe.json or a site page yet."
+   "Everything is measured on one machine: an RTX 3060 12 GB, an i5-12500, 62 GB of RAM and an NVMe drive. The measured speeds vary with the workload, context depth and placement described in each recipe."
   ],
   "decisions": {
    "items": [

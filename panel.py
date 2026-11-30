@@ -9,7 +9,7 @@ Data, all read here and nowhere else:
   content/panel.json             the tiles: order, result lines, the lmr packing example, the vaasf schedule rows
   content/models.json            the model-work section under the tiles, directly above the ledger (render_models)
   content/ledger.json            the measurements ledger under the tiles (ledger()): groups, rows, numbers, answers, sources
-  content/recipes.json           the eleven 3060-recipes rows, for the lead tile's bar chart
+  content/recipes.json           the 3060-recipes rows, for the lead tile's bar chart
   content/evidence.json          the evidence strip under the index (render_evidence)
   lab/lab.json                   counted for the Lab line
   content/runlog.json            aggregates of the anime pipeline run log (runlog_json(); the log itself is never copied)
@@ -298,8 +298,8 @@ def recipes_body(t, D):
                    % (' class="on"' if r['id'] == t['focus'] else '', esc(r['name']), esc(r['params']), bar, r['decode'], '<span class="sr-only">, stock %g</span>' % st if st else ''))
     said = '; '.join('%s %s: %g tokens a second%s' % (r['name'], r['params'], r['decode'], (', stock %g' % r['stock']) if r.get('stock') else '') for r in rows)
     mp, c = D['map'], D['counts']
-    parts = ''.join('<i class="rc-p%d" style="flex:%d"></i>' % (k, p[1]) for k, p in enumerate(mp['parts']))
-    leg = ''.join('<span><i class="rc-p%d"></i>%s %s</span>' % (k, esc(p[0]), esc(p[2])) for k, p in enumerate(mp['parts']))
+    parts = ''.join('<i class="rc-p%d" style="flex:%d"></i>' % (min(k, 2), p[1]) for k, p in enumerate(mp['parts']))
+    leg = ''.join('<span><i class="rc-p%d"></i>%s %s</span>' % (min(k, 2), esc(p[0]), esc(p[2])) for k, p in enumerate(mp['parts']))
     data = [[rc_line(r)] for r in rows]
     foc = next(r for r in rows if r['id'] == t['focus'])
     return (
@@ -315,7 +315,7 @@ def recipes_body(t, D):
         '<p class="ro-k ro-vk"><span>%s</span></p>'
         '<div class="rc-map" aria-hidden="true">%s</div><p class="rc-mapl">%s</p>'
         '</div></div>'
-    ) % (esc('Decode speed of eleven recipes, tokens a second'), ''.join(lis), mx // 2, mx, esc(json.dumps(data)), D['vram_gb'], len(rows), len(rows),
+    ) % (esc('Decode speed of %d recipes, tokens a second' % len(rows)), ''.join(lis), mx // 2, mx, esc(json.dumps(data)), D['vram_gb'], len(rows), len(rows),
          esc(rc_line(foc)), c['findings'], c['merged'], c['skills'], esc(mp['label']), parts, leg)
 
 

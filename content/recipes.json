@@ -1,6 +1,12 @@
 {
- "_about": "The eleven recipes in the 3060-recipes README table, for the home tile (panel.py) and the case preview. Decode and prefill are tokens a second; stock is the same model with stock flags (kintsugi: the same build with the drafter off; qwen35-3d-coder: the Q8_0 file). page = has a recipe.json and a page on the live site.",
- "source": "3060-recipes README table, read 2026-11-24; weights sizes from each recipe.json or promo-data.json; inkling-2-mini-uncensored stock from its promo-data.json; its size from RESULTS.md:12",
+ "_about": "The measured recipes in the 3060-recipes README table. Decode and prefill are in tokens per second. Stock denotes the recorded comparison for each row. page = has a validated recipe.json and builds a site page. max is the chart axis limit.",
+ "source": {
+  "rows": "README.md:16-30",
+  "vram_gb": "deepseek-v41-strata/RESULTS.md:21",
+  "findings": "findings/*.md excluding README.md",
+  "skills": "skills/*/SKILL.md",
+  "merged": "sybil-solutions/local-ai-registry pull request #459"
+ },
  "max": 200,
  "vram_gb": 12,
  "map": {
@@ -18,16 +24,23 @@
    ],
    [
     "NVMe",
-    211,
-    "about 211 GB read in place"
+    100,
+    "about 100 GB of experts"
+   ],
+   [
+    "NVMe",
+    111,
+    "111 GB Engram table"
    ]
   ],
-  "source": "deepseek-v41-strata/recipe.json, placement"
+  "source": "deepseek-v41-strata/README.md:18 deepseek-v41-strata/README.md:24-26 deepseek-v41-strata/RESULTS.md:21"
  },
  "counts": {
   "findings": 38,
   "merged": 1,
-  "skills": 8
+  "skills": 8,
+  "recipes": 15,
+  "pages": 15
  },
  "rows": [
   {
@@ -42,7 +55,25 @@
    "prefill": 126,
    "prefill_stock": null,
    "how": "Strata. Dense weights and about 260 experts in VRAM, a 27 GB expert store in RAM, the rest read from NVMe.",
-   "page": 1
+   "page": 1,
+   "source": {
+    "model": [
+     "deepseek-v41-strata/README.md:4"
+    ],
+    "weights": [
+     "deepseek-v41-strata/README.md:18"
+    ],
+    "context_and_placement": [
+     "deepseek-v41-strata/README.md:10",
+     "deepseek-v41-strata/README.md:24-26"
+    ],
+    "decode": [
+     "deepseek-v41-strata/RESULTS.md:31"
+    ],
+    "prefill": [
+     "deepseek-v41-strata/RESULTS.md:31"
+    ]
+   }
   },
   {
    "id": "flint",
@@ -56,119 +87,24 @@
    "prefill": 1708,
    "prefill_stock": 329,
    "how": "llama.cpp. Every routed expert in RAM, the freed VRAM spent on a cache of the hot ones.",
-   "page": 1
-  },
-  {
-   "id": "maxwell-v1-flash",
-   "name": "Maxwell-V1-Flash",
-   "params": "35B MoE",
-   "gb": 20.8,
-   "quant": "AD-Q4_K",
-   "ctx": "64k",
-   "decode": 48.0,
-   "stock": 35.9,
-   "prefill": 787,
-   "prefill_stock": 364,
-   "how": "llama.cpp with a port patch. Experts in RAM, an expert cache, f16 KV.",
-   "page": 0
-  },
-  {
-   "id": "qwen38-27b-family",
-   "name": "Qwen3.8 pi",
-   "params": "27B",
-   "gb": 11.4,
-   "quant": "IQ3_XXS",
-   "ctx": "32k",
-   "decode": 16.6,
-   "stock": 7.9,
-   "prefill": 543,
-   "prefill_stock": 475,
-   "how": "llama.cpp. q4_0 KV and the feed-forward weights of three layers in RAM.",
-   "page": 0
-  },
-  {
-   "id": "kintsugi-27b",
-   "name": "Kintsugi",
-   "params": "27B",
-   "gb": 10.5,
-   "quant": "EXL3 2.47 bpw",
-   "ctx": "262k",
-   "decode": 39.4,
-   "stock": 16.2,
-   "prefill": 591,
-   "prefill_stock": null,
-   "how": "The author's llama.cpp fork. Tiered KV cache and a drafter model.",
-   "page": 1
-  },
-  {
-   "id": "inkling-2-mini",
-   "name": "Inkling-2-Mini",
-   "params": "26.4B MoE",
-   "gb": 17.6,
-   "quant": "IQ4_NL",
-   "ctx": "64k",
-   "decode": 29.0,
-   "stock": 17.5,
-   "prefill": 145,
-   "prefill_stock": 39,
-   "how": "llama.cpp with two patches. Loop-core experts on the GPU, the rest in RAM.",
-   "page": 1
-  },
-  {
-   "id": "inkling-2-mini-uncensored",
-   "name": "Inkling-2-Mini unc.",
-   "params": "26.4B MoE",
-   "gb": 16.5,
-   "quant": "AD-Q4_K",
-   "ctx": "64k",
-   "decode": 29.6,
-   "stock": 17.2,
-   "prefill": 137,
-   "prefill_stock": 51.8,
-   "how": "The Inkling layout on an uncensored build.",
-   "page": 0
-  },
-  {
-   "id": "sensenova-loop-9b",
-   "name": "SenseNova-Loop",
-   "params": "9B",
-   "gb": 6.66,
-   "quant": "Q5_K_M",
-   "ctx": "128k",
-   "decode": 31.7,
-   "stock": 24.4,
-   "prefill": 829,
-   "prefill_stock": 857,
-   "how": "llama.cpp with one open pull request. q8_0 KV and its own two-token head.",
-   "page": 0
-  },
-  {
-   "id": "qwen35-9b-heretic",
-   "name": "Qwen3.5-9B Heretic",
-   "params": "9B",
-   "gb": 8.76,
-   "quant": "Q6_K",
-   "ctx": "64k",
-   "decode": 64.3,
-   "stock": 39.4,
-   "prefill": 1681,
-   "prefill_stock": 1787,
-   "how": "llama.cpp. All in VRAM, its own two-token head, f16 KV.",
-   "page": 0
-  },
-  {
-   "id": "nemotron-bolt-e4b",
-   "name": "Nemotron Bolt",
-   "params": "E4B",
-   "gb": 6.18,
-   "quant": "Q4_K_M",
-   "ctx": "64k",
-   "decode": 190.4,
-   "stock": 75.9,
-   "prefill": 3031,
-   "prefill_stock": 4890,
-   "how": "llama.cpp. All in VRAM with a drafter model.",
-   "page": 0
+   "page": 1,
+   "source": {
+    "model": [
+     "flint/README.md:3"
+    ],
+    "weights": [
+     "flint/RESULTS.md:5"
+    ],
+    "context_and_placement": [
+     "flint/README.md:36"
+    ],
+    "decode": [
+     "flint/RESULTS.md:18"
+    ],
+    "prefill": [
+     "flint/RESULTS.md:15"
+    ]
+   }
   },
   {
    "id": "qwen35-3d-coder",
@@ -182,7 +118,406 @@
    "prefill": 2480,
    "prefill_stock": null,
    "how": "llama.cpp. Q5_K_M after Q4_K_M failed the render check.",
-   "page": 1
+   "page": 1,
+   "source": {
+    "model": [
+     "qwen35-3d-coder/README.md:3-4"
+    ],
+    "weights": [
+     "qwen35-3d-coder/README.md:16"
+    ],
+    "context_and_placement": [
+     "qwen35-3d-coder/README.md:16",
+     "qwen35-3d-coder/README.md:39-43",
+     "qwen35-3d-coder/RESULTS.md:144"
+    ],
+    "decode": [
+     "qwen35-3d-coder/RESULTS.md:31",
+     "qwen35-3d-coder/RESULTS.md:34"
+    ],
+    "prefill": [
+     "qwen35-3d-coder/README.md:21"
+    ]
+   }
+  },
+  {
+   "id": "inkling-2-mini",
+   "name": "Inkling-2-Mini",
+   "params": "26.4B MoE",
+   "gb": 17.6,
+   "quant": "IQ4_NL",
+   "ctx": "64k",
+   "decode": 29.0,
+   "stock": 17.5,
+   "prefill": 145,
+   "prefill_stock": 39,
+   "how": "llama.cpp with two patches. Loop-core experts on the GPU, the rest in RAM.",
+   "page": 1,
+   "source": {
+    "model": [
+     "inkling-2-mini/README.md:3-4"
+    ],
+    "weights": [
+     "inkling-2-mini/RESULTS.md:103-105",
+     "inkling-2-mini/README.md:6"
+    ],
+    "context_and_placement": [
+     "inkling-2-mini/RESULTS.md:6",
+     "inkling-2-mini/RESULTS.md:11"
+    ],
+    "decode": [
+     "inkling-2-mini/RESULTS.md:11"
+    ],
+    "prefill": [
+     "inkling-2-mini/RESULTS.md:11"
+    ]
+   }
+  },
+  {
+   "id": "kintsugi-27b",
+   "name": "Kintsugi",
+   "params": "27B",
+   "gb": 10.5,
+   "quant": "EXL3 2.47 bpw",
+   "ctx": "262k",
+   "decode": 39.4,
+   "stock": 16.2,
+   "prefill": 591,
+   "prefill_stock": null,
+   "how": "The author's llama.cpp fork. Tiered KV cache and a drafter model.",
+   "page": 1,
+   "source": {
+    "model": [
+     "kintsugi-27b/README.md:3-5"
+    ],
+    "weights": [
+     "kintsugi-27b/README.md:3-4",
+     "kintsugi-27b/RESULTS.md:29"
+    ],
+    "context_and_placement": [
+     "kintsugi-27b/README.md:3-6",
+     "kintsugi-27b/RESULTS.md:13-16"
+    ],
+    "decode": [
+     "kintsugi-27b/RESULTS.md:19"
+    ],
+    "prefill": [
+     "kintsugi-27b/RESULTS.md:23"
+    ]
+   }
+  },
+  {
+   "id": "qwen38-27b-family",
+   "name": "Qwen3.8 pi",
+   "params": "27B",
+   "gb": 11.4,
+   "quant": "IQ3_XXS",
+   "ctx": "32k",
+   "decode": 16.62,
+   "stock": 7.93,
+   "prefill": 543,
+   "prefill_stock": 475,
+   "how": "llama.cpp. q4_0 KV and the feed-forward weights of three layers in RAM.",
+   "page": 1,
+   "source": {
+    "model": [
+     "qwen38-27b-family/README.md:3",
+     "qwen38-27b-family/README.md:28"
+    ],
+    "weights": [
+     "qwen38-27b-family/README.md:28"
+    ],
+    "context_and_placement": [
+     "qwen38-27b-family/RESULTS.md:13-16",
+     "qwen38-27b-family/best-config.json:3"
+    ],
+    "decode": [
+     "qwen38-27b-family/RESULTS.md:32"
+    ],
+    "prefill": [
+     "qwen38-27b-family/RESULTS.md:36"
+    ]
+   }
+  },
+  {
+   "id": "inkling-2-mini-uncensored",
+   "name": "Inkling-2-Mini unc.",
+   "params": "26.4B MoE",
+   "gb": 16.5,
+   "quant": "AD-Q4_K",
+   "ctx": "64k",
+   "decode": 29.6,
+   "stock": 17.2,
+   "prefill": 137,
+   "prefill_stock": 51.8,
+   "how": "The Inkling layout on an uncensored build.",
+   "page": 1,
+   "source": {
+    "model": [
+     "inkling-2-mini-uncensored/RESULTS.md:5"
+    ],
+    "weights": [
+     "inkling-2-mini-uncensored/RESULTS.md:10-13"
+    ],
+    "context_and_placement": [
+     "inkling-2-mini-uncensored/RESULTS.md:26-27"
+    ],
+    "decode": [
+     "inkling-2-mini-uncensored/RESULTS.md:47"
+    ],
+    "prefill": [
+     "inkling-2-mini-uncensored/RESULTS.md:49"
+    ]
+   }
+  },
+  {
+   "id": "sensenova-loop-9b",
+   "name": "SenseNova-Loop",
+   "params": "9B",
+   "gb": 6.66,
+   "quant": "Q5_K_M",
+   "ctx": "128k",
+   "decode": 31.69,
+   "stock": 24.38,
+   "prefill": 829.2,
+   "prefill_stock": 857.1,
+   "how": "llama.cpp with one open pull request. q8_0 KV and its own two-token head.",
+   "page": 1,
+   "source": {
+    "model": [
+     "sensenova-loop-9b/RESULTS.md:1-7"
+    ],
+    "weights": [
+     "sensenova-loop-9b/RESULTS.md:9-10"
+    ],
+    "context_and_placement": [
+     "sensenova-loop-9b/README.md:43",
+     "sensenova-loop-9b/RESULTS.md:15-16"
+    ],
+    "decode": [
+     "sensenova-loop-9b/RESULTS.md:52"
+    ],
+    "prefill": [
+     "sensenova-loop-9b/RESULTS.md:57"
+    ]
+   }
+  },
+  {
+   "id": "maxwell-v1-flash",
+   "name": "Maxwell-V1-Flash",
+   "params": "35B MoE",
+   "gb": 20.8,
+   "quant": "AD-Q4_K-IQ4_XS",
+   "ctx": "64k",
+   "decode": 48.0,
+   "stock": 35.9,
+   "prefill": 786.5,
+   "prefill_stock": 363.9,
+   "how": "llama.cpp with a port patch. Experts in RAM, an expert cache, f16 KV.",
+   "page": 1,
+   "source": {
+    "model": [
+     "maxwell-v1-flash/RESULTS.md:5-6"
+    ],
+    "weights": [
+     "maxwell-v1-flash/RESULTS.md:7-9"
+    ],
+    "context_and_placement": [
+     "maxwell-v1-flash/RESULTS.md:23-24"
+    ],
+    "decode": [
+     "maxwell-v1-flash/RESULTS.md:55"
+    ],
+    "prefill": [
+     "maxwell-v1-flash/RESULTS.md:57"
+    ]
+   }
+  },
+  {
+   "id": "nemotron-bolt-e4b",
+   "name": "Nemotron Bolt",
+   "params": "E4B",
+   "gb": 6.18,
+   "quant": "Q4_K_M",
+   "ctx": "64k",
+   "decode": 190.4,
+   "stock": 75.9,
+   "prefill": 3031,
+   "prefill_stock": 4890,
+   "how": "llama.cpp. All in VRAM with a drafter model.",
+   "page": 1,
+   "source": {
+    "model": [
+     "nemotron-bolt-e4b/RESULTS.md:1-6"
+    ],
+    "weights": [
+     "nemotron-bolt-e4b/RESULTS.md:8"
+    ],
+    "context_and_placement": [
+     "nemotron-bolt-e4b/RESULTS.md:21-23"
+    ],
+    "decode": [
+     "nemotron-bolt-e4b/RESULTS.md:45"
+    ],
+    "prefill": [
+     "nemotron-bolt-e4b/RESULTS.md:48"
+    ]
+   }
+  },
+  {
+   "id": "qwen35-9b-heretic",
+   "name": "Qwen3.5-9B Heretic",
+   "params": "9B",
+   "gb": 8.76,
+   "quant": "MTP-Q6_K",
+   "ctx": "64k",
+   "decode": 64.32,
+   "stock": 39.4,
+   "prefill": 1681,
+   "prefill_stock": 1787,
+   "how": "llama.cpp. All in VRAM, its own two-token head, f16 KV.",
+   "page": 1,
+   "source": {
+    "model": [
+     "qwen35-9b-heretic/RESULTS.md:5-8"
+    ],
+    "weights": [
+     "qwen35-9b-heretic/RESULTS.md:9-10"
+    ],
+    "context_and_placement": [
+     "qwen35-9b-heretic/RESULTS.md:21-23"
+    ],
+    "decode": [
+     "qwen35-9b-heretic/RESULTS.md:42"
+    ],
+    "prefill": [
+     "qwen35-9b-heretic/RESULTS.md:45"
+    ]
+   }
+  },
+  {
+   "id": "ternary-bonsai-27b",
+   "name": "Ternary Bonsai 2.5",
+   "params": "27B",
+   "gb": 6.23,
+   "quant": "PTQ1_0-mtp",
+   "ctx": "96k",
+   "decode": 89.9,
+   "stock": 47.6,
+   "prefill": 572,
+   "prefill_stock": 603,
+   "how": "PrismML’s llama.cpp fork. All in VRAM with its own MTP head.",
+   "page": 1,
+   "source": {
+    "model": [
+     "ternary-bonsai-27b/RESULTS.md:5"
+    ],
+    "weights": [
+     "ternary-bonsai-27b/RESULTS.md:6"
+    ],
+    "context_and_placement": [
+     "ternary-bonsai-27b/README.md:30",
+     "ternary-bonsai-27b/README.md:47",
+     "ternary-bonsai-27b/README.md:55"
+    ],
+    "decode": [
+     "ternary-bonsai-27b/RESULTS.md:52"
+    ],
+    "prefill": [
+     "ternary-bonsai-27b/RESULTS.md:55"
+    ]
+   }
+  },
+  {
+   "id": "qwen38-27b-nariq",
+   "name": "Qwen3.8 NariQ",
+   "params": "27B",
+   "gb": 8.44,
+   "quant": "NariQ 2.5 bpw",
+   "ctx": "64k",
+   "decode": 41.93,
+   "stock": 2.77,
+   "prefill": 359.5,
+   "prefill_stock": null,
+   "how": "nari-labs llama.cpp fork. All in VRAM with ngram-mod and a draft model. Baseline is the fork’s run.sh.",
+   "page": 1,
+   "source": {
+    "model": [
+     "qwen38-27b-nariq/RESULTS.md:5"
+    ],
+    "weights": [
+     "qwen38-27b-nariq/RESULTS.md:7"
+    ],
+    "context_and_placement": [
+     "qwen38-27b-nariq/RESULTS.md:25",
+     "qwen38-27b-nariq/RESULTS.md:44-45"
+    ],
+    "decode": [
+     "qwen38-27b-nariq/RESULTS.md:46"
+    ],
+    "prefill": [
+     "qwen38-27b-nariq/RESULTS.md:49"
+    ]
+   }
+  },
+  {
+   "id": "nemotron-labs-image",
+   "name": "Nemotron Labs Image",
+   "params": "30B-A3B",
+   "gb": 25.4,
+   "quant": "Q4_K_M",
+   "ctx": "6,144",
+   "decode": 68.69,
+   "stock": 38.7,
+   "prefill": null,
+   "prefill_stock": null,
+   "how": "llama.cpp with experts in RAM and an expert cache. Image-token generation takes 61.5 s for 1024×1024.",
+   "page": 1,
+   "source": {
+    "model": [
+     "nemotron-labs-image/RESULTS.md:1-9"
+    ],
+    "weights": [
+     "nemotron-labs-image/RESULTS.md:10-12"
+    ],
+    "context_and_placement": [
+     "nemotron-labs-image/README.md:85-87"
+    ],
+    "decode": [
+     "nemotron-labs-image/RESULTS.md:61-62"
+    ]
+   }
+  },
+  {
+   "id": "raon-1-mini",
+   "name": "Raon-1-mini",
+   "params": "30B-A4B",
+   "gb": 19.7,
+   "quant": "Q4_K_M",
+   "ctx": "262k",
+   "decode": 62.7,
+   "stock": 44.0,
+   "prefill": 820,
+   "prefill_stock": 497,
+   "how": "KRAFTON’s llama.cpp fork. Experts in RAM, a VRAM expert cache and a DFlash2 draft model.",
+   "page": 1,
+   "source": {
+    "model": [
+     "raon-1-mini/RESULTS.md:5-6"
+    ],
+    "weights": [
+     "raon-1-mini/RESULTS.md:7"
+    ],
+    "context_and_placement": [
+     "raon-1-mini/RESULTS.md:20-21"
+    ],
+    "decode": [
+     "raon-1-mini/RESULTS.md:40"
+    ],
+    "prefill": [
+     "raon-1-mini/RESULTS.md:43"
+    ]
+   }
   }
  ]
 }
