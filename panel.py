@@ -7,7 +7,7 @@ packs, the cover plate draws itself, the specimen cycles faces and the schedule 
 
 Data, all read here and nowhere else:
   content/panel.json             the tiles: order, result lines, the lmr packing example, the vaasf schedule rows
-  content/models.json            the model-work section above the tiles (render_models)
+  content/models.json            the model-work section under the tiles, directly above the ledger (render_models)
   content/ledger.json            the measurements ledger under the tiles (ledger()): groups, rows, numbers, answers, sources
   content/recipes.json           the eleven 3060-recipes rows, for the lead tile's bar chart
   content/evidence.json          the evidence strip under the index (render_evidence)
@@ -351,7 +351,7 @@ def render_evidence(root):
 
 
 def render_models(root, ps):
-    """The model-work section above the tiles (content/models.json): one row per training or optimisation project, each
+    """The model-work section under the tiles, directly above the ledger (content/models.json): one row per training or optimisation project, each
     with what was built, the stack, its numbers against their baselines and one outbound link."""
     M = json.loads((root / 'content' / 'models.json').read_text())
     by = {p['slug']: p for p in ps}
@@ -479,6 +479,7 @@ def render(root, ps):
             % (s, ' has-l' if s in ('tasty_tunez', 'selfheal', 'vaasf') else '', s, style_vars(m), esc(' '.join(m.get('fonts') or [])),
                lead, head(p, t, k, faces if s == 'fonts' else None), res(t), body, '</div>'))
     out.append('</ol>')
+    out.append('<section class="mw" id="models" aria-labelledby="mw-h">%s</section>' % render_models(root, ps))
     out.append(ledger(root, by, len(cfg['tiles']) + 1))
     lab = cfg['lab']
     out.append('<p class="lab-line"><a href="%s"><span>%s</span>%s</a></p>\n' % (esc(lab['href']), esc(lab_text(root)), parrow()))

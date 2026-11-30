@@ -567,8 +567,8 @@ body { background: transparent; color: var(--ink); font: var(--type-body); margi
   .led-top { align-items: flex-start; flex-direction: column; }
 }
 
-/* ---------- model work: training and optimisation projects, above the tiles (content/models.json) ---------- */
-.mw { position: relative; margin-top: var(--space-8); --accent: var(--cobalt-text); }
+/* ---------- model work: training and optimisation projects, under the tiles and directly above the ledger (content/models.json) ---------- */
+.mw { position: relative; margin-top: var(--space-12); --accent: var(--cobalt-text); }
 .mw > .t-res { margin-top: var(--space-1); max-width: 64ch; color: var(--ink); }
 .mw-list { list-style: none; margin: var(--space-4) 0 0; padding: 0; border-bottom: var(--line-hair) solid var(--ink); }
 .mw-r { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); padding: var(--space-3) 0 var(--space-4); border-top: var(--line-hair) solid var(--rule); }
@@ -602,10 +602,8 @@ body { background: transparent; color: var(--ink); font: var(--type-body); margi
   .mw-x { grid-template-columns: 136px minmax(0, 1fr); }
 }
 @media (max-width: 639px) {
-  .mw { margin-top: var(--space-6); }
   .mw-x { grid-template-columns: 136px minmax(0, 1fr); column-gap: var(--space-3); }
 }
-.mw + .panel { margin-top: var(--space-12); }
 
 /* ---------- evidence: facts with links, between the index and About ---------- */
 .ev { margin-top: var(--space-16); display: grid; grid-template-columns: repeat(var(--n), var(--col)); column-gap: var(--g); }

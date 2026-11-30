@@ -332,7 +332,7 @@
           "..X.."
         ],
         "what": "Can a small model get deeper by running its middle block twice? I fine-tuned Cactus Needle 3 (121M parameters) for tool calls on Toucan-1.5M and trained 14 models: a 20-layer teacher, plain and looped 16-, 12- and 8-layer students, per-pass LoRA and distillation. On tools from servers held out of training, the looped 12-layer model makes 2.7 more correct calls per 100 than its plain twin (1.5 to 3.8, two seeds). The untuned model makes 13.7, the teacher 51.2.",
-        "state": "test sample scored · report next",
+        "state": "test sample scored · report written",
         "source": "looped-needle NOTES.md held-out test, fixed 600-row sample; reports/status.json; 121,019,861 params",
         "slug": "looped-needle",
         "accent": "#1d6b5c",

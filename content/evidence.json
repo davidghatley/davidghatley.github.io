@@ -18,17 +18,17 @@
   },
   {
    "n": "1",
-   "text": "model and its dataset on Hugging Face: system-one-mini, a 66M-parameter DistilBERT with five decision heads.",
+   "text": "model and its dataset on Hugging Face: system-one-mini, a 69M-parameter DistilBERT with five decision heads.",
    "link": "DavidHatley/system-one-mini",
    "url": "https://huggingface.co/DavidHatley/system-one-mini",
-   "source": "huggingface.co/api/models?author=DavidHatley; system-one-mini reports/v0.md: 66,375,184 parameters"
+   "source": "huggingface.co/api/models?author=DavidHatley; model card: 69.3M-parameter DistilBERT encoder with five classification heads"
   },
   {
-   "n": "16",
+   "n": "20",
    "text": "public repositories on GitHub, not counting one fork.",
    "link": "github.com/davidghatley",
    "url": "https://github.com/davidghatley?tab=repositories",
-   "source": "gh repo list davidghatley, 2026-11-24: 17 PUBLIC, 1 of them a fork"
+   "source": "gh repo list davidghatley, 2026-11-29: 21 PUBLIC, 1 of them a fork"
   },
   {
    "n": "804",

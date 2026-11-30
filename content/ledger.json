@@ -201,7 +201,7 @@
   {
    "slug": "small-model-lab",
    "name": "small-model-lab",
-   "kind": "public",
+   "kind": "public · MIT",
    "href": "lab/#small-model-lab",
    "glyph": [
     "XXX..",
@@ -230,7 +230,7 @@
   {
    "slug": "looped-needle",
    "name": "looped-needle",
-   "kind": "public",
+   "kind": "public · MIT",
    "href": "lab/#looped-needle",
    "glyph": [
     ".XXX.",
