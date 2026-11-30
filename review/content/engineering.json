@@ -1,0 +1,269 @@
+[
+ {
+  "slug": "3060-recipes",
+  "title": "3060-recipes",
+  "order": 1,
+  "glyph": [
+   "XXXXX",
+   "X.XXX",
+   "XXXXX",
+   ".X.X.",
+   ".X.X."
+  ],
+  "status": "software",
+  "category": "software",
+  "status_note": "Public on GitHub. Scripts and skills are MIT; recipe text and findings are CC BY 4.0. All 15 measured recipes have validated metadata and build a recipe page.",
+  "oneliner": "Measured recipes for running models far larger than 12 GB on one RTX 3060.",
+  "result": "Fifteen measured recipes for running big models on one 12 GB RTX 3060. One is merged into another project's registry.",
+  "role": "I pick the model, work out the ceiling, run the controlled measurements and write up what worked and what did not.",
+  "when": "2026-10 to 2026-11",
+  "hero": {
+   "src": "public/media/3060-recipes/site.jpg",
+   "alt": "The 3060 recipes site: 12 GB of VRAM, a 763B model, a 262k window, and a table of recipes with decode and prefill speeds against stock"
+  },
+  "work": [
+   {
+    "src": "public/media/3060-recipes/flint.mp4",
+    "poster": "public/media/3060-recipes/flint-results.jpg",
+    "alt": "A short film of the Flint recipe: stock against tuned prefill and decode on one RTX 3060",
+    "caption": "The Flint recipe as a results film. Each figure on screen is read from the recipe's own run files."
+   }
+  ],
+  "media": [
+   {
+    "src": "public/media/3060-recipes/flint.mp4",
+    "poster": "public/media/3060-recipes/flint-results.jpg",
+    "alt": "A short film of the Flint recipe: stock against tuned prefill and decode on one RTX 3060",
+    "caption": "The Flint recipe as a results film. Each figure on screen is read from the recipe's own run files."
+   },
+   {
+    "src": "public/media/3060-recipes/site.jpg",
+    "alt": "The 3060 recipes site: 12 GB of VRAM, a 763B model, a 262k window, and a table of recipes with decode and prefill speeds against stock",
+    "caption": "The site lists each recipe with where the weights live and its speed against stock."
+   },
+   {
+    "src": "public/media/3060-recipes/site-flint.jpg",
+    "alt": "The Flint recipe page on the site: the serve command, key flags and measured results",
+    "caption": "One recipe page: the exact file, the engine build, the flags and the measured results."
+   },
+   {
+    "src": "public/media/3060-recipes/flint-results.jpg",
+    "alt": "Flint 40B-A2.5B on a 12 GB RTX 3060: prefill 329 to 1,708 tok/s, decode 48.2 to 58.8, time to first token 33.4 s to 6.4 s",
+    "caption": "Flint, stock against tuned."
+   },
+   {
+    "src": "public/media/3060-recipes/flint-flags.jpg",
+    "alt": "The flags that changed for the Flint recipe, each with its measured gain",
+    "caption": "What changed for Flint, one flag at a time."
+   }
+  ],
+  "spec": [
+   {
+    "label": "recipes",
+    "value": "15",
+    "source": "3060-recipes README.md:16-30"
+   },
+   {
+    "label": "largest model",
+    "value": "763B",
+    "source": "deepseek-v41-strata/recipe.json, model.params; 257 GB of weights"
+   },
+   {
+    "label": "DeepSeek 763B decode",
+    "value": "4.6 to 5.0 tok/s",
+    "source": "deepseek-v41-strata/RESULTS.md:31, from NVMe, Faster mode"
+   },
+   {
+    "label": "Flint decode",
+    "value": "58.8 tok/s (stock 48.2)",
+    "source": "flint/RESULTS.md:18, medians of 3 to 6 requests, 128k context"
+   },
+   {
+    "label": "Flint prefill",
+    "value": "1,708 tok/s (stock 329)",
+    "source": "flint/RESULTS.md:15, cold 11k-token prompt"
+   },
+   {
+    "label": "findings",
+    "value": "38",
+    "source": "count of findings/*.md, read 2026-11-24"
+   },
+   {
+    "label": "merged upstream",
+    "value": "1 pull request",
+    "source": "sybil-solutions/local-ai-registry #459, merged 2026-11-23 (gh pr view)"
+   },
+   {
+    "label": "agent skills",
+    "value": "8",
+    "source": "folders in skills/, read 2026-11-24"
+   },
+   {
+    "label": "commits",
+    "value": "84",
+    "source": "git log on main, read 2026-11-24"
+   }
+  ],
+  "links": [
+   {
+    "label": "Live site",
+    "url": "https://davidghatley.github.io/3060-recipes/"
+   },
+   {
+    "label": "Code on GitHub",
+    "url": "https://github.com/davidghatley/3060-recipes"
+   },
+   {
+    "label": "Merged pull request",
+    "url": "https://github.com/sybil-solutions/local-ai-registry/pull/459"
+   }
+  ],
+  "body": [
+   "3060-recipes is a set of measured recipes for running models that do not fit in 12 GB of VRAM on one RTX 3060. Each recipe gives the exact file, the engine build and the flags, with decode and prefill speeds beside the stock settings. The largest is DeepSeek-V4.1-Flash at 763B parameters. It answers at 4.6 to 5.0 tokens a second, with most of the model read from NVMe.",
+   "Most of the speed comes from where the weights live and a few flags. Flint is a 40B mixture-of-experts model with 23.4 GB of weights. The recipe keeps every routed expert in RAM and spends the freed VRAM on a cache of the hot ones. Decode went from 48.2 to 58.8 tokens a second, and prefill from 329 to 1,708, at a 128k context.",
+   "I write down what I learn as findings, 38 so far, and each one cites the result lines behind it. Some are negative. Smaller expert quants did not speed up decode on the CPU. A health check was once answered by another server, so a run measured the wrong thing.",
+   "The repo is made to be used by other people and by their agents. A JSON schema and a validator check every recipe and finding in CI. The site publishes llms.txt and recipes.json, and eight agent skills cover finding, running and submitting a recipe. The Flint recipe was merged into sybil-solutions/local-ai-registry on Nov 23, 2026.",
+   "Everything is measured on one machine: an RTX 3060 12 GB, an i5-12500, 62 GB of RAM and an NVMe drive. The measured speeds vary with the workload, context depth and placement described in each recipe."
+  ],
+  "decisions": {
+   "items": [
+    "I work out a theoretical ceiling before tuning, so each result says how much is left.",
+    "I publish the findings that did not work beside the ones that did.",
+    "Every recipe pins the weights file, the engine build and the flags, and CI checks each one against a schema."
+   ]
+  },
+  "built_with": [
+   "llama.cpp",
+   "Strata",
+   "Python",
+   "GitHub Actions",
+   "one RTX 3060, 12 GB"
+  ]
+ },
+ {
+  "slug": "selfheal",
+  "title": "selfheal",
+  "order": 5,
+  "glyph": [
+   "....X",
+   "...XX",
+   "..X.X",
+   ".X..X",
+   "XXXXX"
+  ],
+  "status": "research",
+  "category": "software",
+  "status_note": "A finished experiment with its limits stated, public on GitHub under MIT. The samples are small: 73 tokens across 15 design systems.",
+  "oneliner": "When does a hardcoded value earn a design token? Tested on 15 design systems.",
+  "result": "Snapping a stray value to its token is mostly solved. Telling which repeated value will become a token is still open.",
+  "role": "I asked the question, chose Carbon as the first case, set the labelling rules and decided which verdicts stay open.",
+  "when": "2026-11",
+  "hero": {
+   "src": "public/media/selfheal/square.jpg",
+   "alt": "Two hand-typed values in Carbon in 2016 with similar counts: 48px became $spacing-3xl in January 2018, 42px faded with no token"
+  },
+  "work": [
+   {
+    "src": "public/media/selfheal/selfheal.mp4",
+    "poster": "public/media/selfheal/poster.jpg",
+    "alt": "A 72-second film: the 48px story in Carbon, then four tests and their verdicts",
+    "caption": "The 48px story and the four tests, in 72 seconds. The film reads its numbers from a file a script recomputes."
+   },
+   {
+    "src": "public/media/selfheal/square.jpg",
+    "alt": "Two hand-typed values in Carbon in 2016 with similar counts: 48px became $spacing-3xl in January 2018, 42px faded with no token",
+    "caption": "In a snapshot the two values look almost the same. One became a token and one faded."
+   }
+  ],
+  "work_row": true,
+  "media": [
+   {
+    "src": "public/media/selfheal/selfheal.mp4",
+    "poster": "public/media/selfheal/poster.jpg",
+    "alt": "A 72-second film: the 48px story in Carbon, then four tests and their verdicts",
+    "caption": "The 48px story and the four tests, in 72 seconds. The film reads its numbers from a file a script recomputes."
+   },
+   {
+    "src": "public/media/selfheal/square.jpg",
+    "alt": "Two hand-typed values in Carbon in 2016 with similar counts: 48px became $spacing-3xl in January 2018, 42px faded with no token",
+    "caption": "In a snapshot the two values look almost the same. One became a token and one faded."
+   }
+  ],
+  "spec": [
+   {
+    "label": "design systems mined",
+    "value": "15",
+    "source": "selfheal share/claims.json, multi_systems"
+   },
+   {
+    "label": "drift fixes scored",
+    "value": "798 in 10 systems",
+    "source": "share/claims.json, multi_fixes_scored and multi_drift_systems"
+   },
+   {
+    "label": "already a token's value",
+    "value": "695 of 798",
+    "source": "share/claims.json, multi_fixes_exact"
+   },
+   {
+    "label": "off-scale fixes where the nearest token was the human's pick",
+    "value": "84 of 103 (82%)",
+    "source": "share/claims.json, multi_near_nearest_correct; 95% CI 71 to 91% in the README"
+   },
+   {
+    "label": "repeated values",
+    "value": "230",
+    "source": "share/claims.json, multi_resolved_clusters"
+   },
+   {
+    "label": "became tokens",
+    "value": "73, 50 of them in batches",
+    "source": "share/claims.json, multi_positives and multi_scale_event_positives"
+   },
+   {
+    "label": "ranking on a held-out system",
+    "value": "AUC 0.71",
+    "source": "share/claims.json, multi_heldout_snapshot; CI 0.57 to 0.81 in share/claims.md"
+   },
+   {
+    "label": "agents on the synthetic task",
+    "value": "96.9% · 91.4% · 89.7% · 84.4%",
+    "source": "share/claims.json: Opus 5.5, Codex, my model, Sonnet 5.5; five generated repos"
+   },
+   {
+    "label": "commits",
+    "value": "20",
+    "source": "git log, read 2026-11-24"
+   }
+  ],
+  "links": [
+   {
+    "label": "Code on GitHub",
+    "url": "https://github.com/davidghatley/selfheal"
+   },
+   {
+    "label": "Every number, sourced",
+    "url": "https://github.com/davidghatley/selfheal/blob/main/share/claims.md"
+   }
+  ],
+  "body": [
+   "Design systems drift. Someone types 48px by hand where a spacing token belongs. Sometimes that is a slip. Sometimes it is a desire path: people keep typing a value the system does not have yet. In Carbon, 48px was typed by hand 14 times across 10 files before $spacing-3xl was added in January 2018. selfheal tests whether a tool can tell a slip from a desire path before the design system team does.",
+   "I mined drift fixes and repeated off-scale values from the git history of Carbon, then 14 more design systems. Of 798 drift fixes, 695 typed a value that was already a token's value. For the 103 values genuinely off the scale, the nearest token was the one the human picked 84 times. Nearby code in the same file did not improve that.",
+   "The harder question stays open. Of 230 repeated values, 73 became tokens, and 50 of those arrived in batches when a team built or rebuilt its scale. How common a value is ranks future tokens above faded values with an AUC of 0.71 on a design system the model never saw. Git history, such as bursts, authors and survival, adds almost nothing.",
+   "On a synthetic version of the whole task, the best coding agents already beat my purpose-built model: 96.9% and 91.4% against 89.7%. I wrote both the benchmark and the model, so the benchmark flatters the model. The mined history is the headline, not this.",
+   "Every number in the film is listed with its source and recomputed by a script in the repo. A hand check of 20 mined Carbon labels found 4 wrong, all of a type the drift-fix counts leave out."
+  ],
+  "decisions": {
+   "items": [
+    "I started from one real case, 48px in Carbon, before writing any model.",
+    "I kept the open verdicts open. History signals helped on simulated data and were near chance on Carbon, and the write-up says so.",
+    "I made the film read its numbers from a file that a script recomputes, so the render cannot drift from the data."
+   ]
+  },
+  "built_with": [
+   "Python",
+   "scikit-learn",
+   "git history of 15 design systems"
+  ]
+ }
+]

@@ -1,7 +1,7 @@
 (function () {
   var G = window.SAUCE_GLYPHS || {};
   var NS = 'http://www.w3.org/2000/svg';
-  var GROUPS = ['vaasf', 'kitchen', 'anime', 'tools', 'lmr', 'experiments'];
+  var GROUPS = ['engineering', 'vaasf', 'kitchen', 'anime', 'tools', 'lmr', 'experiments'];
   // index sections, in this order; a section shows only when it has projects
   var CATS = ['software', 'design system', 'client work', 'generative art', 'hardware', 'experiments'];
   var TAGS = ['prototype', 'archived'];
@@ -11,11 +11,11 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   // projects with a bespoke previews/<slug>/case.js; build.py rewrites this line from `ls previews/*/case.js`,
   // so the case page imports only what exists (no HEAD probe, no 404 in the console)
-  var CASE_JS = ['anime-pipeline', 'benchlet', 'bonfire', 'fonts', 'gauntlet', 'lmr', 'meguri', 'mise_en_place', 'napkin', 'nibble', 'playdough', 'precision-canvas', 'primitive', 'rack10', 'secret-sauce', 'shuto', 'stem7', 'system-a', 'system-one-mini', 'vaasf']; // build.py: case.js list
+  var CASE_JS = ['3060-recipes', 'anime-pipeline', 'benchlet', 'bonfire', 'fonts', 'gauntlet', 'lmr', 'meguri', 'mise_en_place', 'napkin', 'nibble', 'playdough', 'precision-canvas', 'primitive', 'rack10', 'secret-sauce', 'selfheal', 'shuto', 'stem7', 'system-a', 'system-one-mini', 'vaasf']; // build.py: case.js list
   // prev/next on case pages walk one of these orders: the index (the finished work), the lab board, or a parent
   // project and its outputs (anime pipeline -> meguri, shuto; font library -> secret sauce)
-  var INDEX = ['anime-pipeline', 'lmr', 'tasty_tunez', 'fonts', 'vaasf'];
-  var LAB = ['napkin', 'nibble', 'playdough', 'bonfire', 'mise_en_place', 'rack10', 'system-one-mini', 'system-a', 'benchlet', 'gauntlet', 'primitive', 'precision-canvas']; // build.py: lab order
+  var INDEX = ['3060-recipes', 'lmr', 'tasty_tunez', 'anime-pipeline', 'selfheal', 'fonts', 'vaasf'];
+  var LAB = ['napkin', 'nibble', 'playdough', 'bonfire', 'mise_en_place', 'rack10', 'system-one-mini', 'system-a', 'benchlet']; // build.py: lab order
   // each project has a static share page at case/<slug>/ (build.py), with its own title and link preview
   function caseUrl(slug) { return 'case/' + encodeURIComponent(slug) + '/'; }
   // cross-document view transitions: the font library (fonts/) doesn't opt in, so a transition into it (the fonts
@@ -357,6 +357,17 @@
           stop: function () { if (fr._wipe) fr._wipe.pause(); clearTimeout(timer); timer = 0; }
         };
       },
+      '3060-recipes': function (t) {
+        var b = t.querySelector('.rc'), ro = b.querySelector('.rc-ro'), rows = [].slice.call(b.querySelectorAll('.rc-rows li')), lbl = b.querySelector('.rc-scan');
+        var data = JSON.parse(ro.dataset.rows || '[]'), k = rows.findIndex(function (r) { return r.classList.contains('on'); }), timer = 0, built = false;
+        function step() { k = (k + 1) % rows.length; rows.forEach(function (r, i) { r.classList.toggle('on', i === k); }); lbl.textContent = data[k][0]; timer = setTimeout(step, 1600); }
+        return { start: function () { if (!built) { built = true; arm(b); timer = setTimeout(step, 2400); } else if (!timer) step(); }, stop: function () { clearTimeout(timer); timer = 0; } };
+      },
+      selfheal: function (t) {
+        var b = t.querySelector('.sh'), timer = 0;
+        function loop() { arm(b); timer = setTimeout(loop, 9000); }
+        return { start: function () { if (!timer) loop(); }, stop: function () { clearTimeout(timer); timer = 0; } };
+      },
       lmr: function (t) {
         var b = t.querySelector('.lm'), timer = 0;
         function loop() { arm(b); timer = setTimeout(loop, 7000); }
@@ -594,9 +605,9 @@
 
   // the dossier: one header, the same structure on every case page that has `decisions` in its content.
   // Left the finished work (content `work`, else the hero), right a compact sheet: title, one-line result,
-  // my decisions and the one thing I changed from the AI's output, what it's built with, outputs, status, links.
+  // my decisions and the one thing I changed, what it's built with, outputs, status, links.
   // The project's case.js renders below it as the deep dive. Text David hasn't confirmed carries data-draft.
-  var OPENS = { 'anime-pipeline': 1, lmr: 0, tasty_tunez: 0, fonts: 0 };
+  var OPENS = { 'anime-pipeline': 1, lmr: 0, tasty_tunez: 0, fonts: 0, '3060-recipes': 0, selfheal: 0 };
   var TILE_FACE = { 'anime-pipeline': 1, tasty_tunez: 1 };   // these titles stay in their home tile's face: nothing to step into
   function dossier(p, ps, base) {
     var d = el('section', 'dos'); d.setAttribute('aria-label', p.title + ', summary');
@@ -657,7 +668,7 @@
     if (dc.items && dc.items.length) {
       var dv = el('div', 'dos__dec'); dv.appendChild(el('h2', 'dos__k', 'My decisions'));
       var ul = el('ul'); dc.items.forEach(function (t) { ul.appendChild(dr(el('li', '', esc(t)), dc.draft)); }); dv.appendChild(ul);
-      if (dc.changed) dv.appendChild(dr(el('p', 'dos__ai', '<b>' + esc(dc.changed_label || 'Changed from the AI.') + '</b> ' + esc(dc.changed)), dc.draft));
+      if (dc.changed) dv.appendChild(dr(el('p', 'dos__ai', '<b>' + esc(dc.changed_label || 'What I changed.') + '</b> ' + esc(dc.changed)), dc.draft));
       s.appendChild(dv);
     }
     // one quiet foot: status, then when and what it's built with on one mono line

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<script src="https://inflight.co/widget.js" data-org="aius9qpt" data-path="/review" async></script>
+<base href="../../">
+<link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>selfheal · David Hatley</title>
+<meta name="description" content="When does a hardcoded value earn a design token? Tested on 15 design systems.">
+<meta property="og:title" content="selfheal · David Hatley">
+<meta property="og:description" content="When does a hardcoded value earn a design token? Tested on 15 design systems.">
+<meta property="og:url" content="https://davidghatley.github.io/case/selfheal/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://davidghatley.github.io/public/media/selfheal/square.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/files/Stem7-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/files/Hoop-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="bundle.css">
+<link rel="canonical" href="https://davidghatley.github.io/case/selfheal/">
+</head>
+<body>
+<div class="ss-page site">
+<header class="site-head">
+  <a class="site-home" href="index.html">
+    <div class="ss-lockup"><svg class="ss-lockup__mark" viewBox="0 0 7 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" id="mk"><rect x="3" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></svg><span class="ss-lockup__lead"></span><span class="ss-lockup__name">David Hatley</span><span class="ss-lockup__line" data-draft="true">AI product engineer</span></div>
+  </a>
+</header>
+<main id="case"><!-- build:case -->
+<div class="static">
+<h1>selfheal</h1>
+<p>When does a hardcoded value earn a design token? Tested on 15 design systems.</p>
+<p>Design systems drift. Someone types 48px by hand where a spacing token belongs. Sometimes that is a slip. Sometimes it is a desire path: people keep typing a value the system does not have yet. In Carbon, 48px was typed by hand 14 times across 10 files before $spacing-3xl was added in January 2018. selfheal tests whether a tool can tell a slip from a desire path before the design system team does.</p>
+<p>I mined drift fixes and repeated off-scale values from the git history of Carbon, then 14 more design systems. Of 798 drift fixes, 695 typed a value that was already a token&#x27;s value. For the 103 values genuinely off the scale, the nearest token was the one the human picked 84 times. Nearby code in the same file did not improve that.</p>
+<p>The harder question stays open. Of 230 repeated values, 73 became tokens, and 50 of those arrived in batches when a team built or rebuilt its scale. How common a value is ranks future tokens above faded values with an AUC of 0.71 on a design system the model never saw. Git history, such as bursts, authors and survival, adds almost nothing.</p>
+<p>On a synthetic version of the whole task, the best coding agents already beat my purpose-built model: 96.9% and 91.4% against 89.7%. I wrote both the benchmark and the model, so the benchmark flatters the model. The mined history is the headline, not this.</p>
+<p>Every number in the film is listed with its source and recomputed by a script in the repo. A hand check of 20 mined Carbon labels found 4 wrong, all of a type the drift-fix counts leave out.</p>
+<ul><li><a href="https://github.com/davidghatley/selfheal">Code on GitHub</a></li><li><a href="https://github.com/davidghatley/selfheal/blob/main/share/claims.md">Every number, sourced</a></li></ul>
+</div>
+<!-- /build:case --></main>
+<footer class="site-foot px16">
+  <a href="index.html#work"><span aria-hidden="true">←</span> Index</a>
+  <span class="site-foot__r"><a href="mailto:davidhatley@me.com">davidhatley@me.com</a><!-- LinkedIn: waiting for David's profile URL; set href and unwrap the template --><template data-slot="linkedin"><a target="_blank" rel="noopener">LinkedIn ↗</a></template><a href="https://github.com/davidghatley" target="_blank" rel="noopener">GitHub ↗</a><a href="https://buymeacoffee.com/davidhatley" target="_blank" rel="noopener">Buy me a coffee ↗</a></span>
+</footer>
+<div id="zoom" class="zoom" hidden role="dialog" aria-label="Image zoom"><button type="button" class="zoom__x px16" id="zoomx" aria-label="Close">CLOSE</button><img alt=""><p class="zoom__cap"></p></div>
+<button type="button" id="totop" class="totop px16" aria-label="Back to top" hidden>TOP</button>
+<script defer src="public/glyphs.js"></script>
+<script>window.PAGE="case";window.SLUG="selfheal"</script>
+<script defer src="site.js"></script>
+</body>
+</html>

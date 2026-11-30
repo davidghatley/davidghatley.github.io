@@ -1,0 +1,11 @@
+{
+  "accent": "#2a6b3f",
+  "accent_dark": "#7fd0a0",
+  "on_accent": "#f9f9f5",
+  "label": "stock against recipe",
+  "fonts": [
+    "{base}fonts/files/fonts.css"
+  ],
+  "font_display": "\"Tick 35\", var(--font-pixel)",
+  "font_weight": 400
+}
