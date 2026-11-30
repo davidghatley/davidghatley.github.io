@@ -40,7 +40,7 @@ export default function mount(root, { mode, base }) {
   fetch(base + 'content/recipes.json').then(r => r.json()).then(D => {
     if (!alive) return;
     const rows = D.rows, mxP = Math.max(...rows.map(r => Math.max(r.prefill || 0, r.prefill_stock || 0)));
-    el.innerHTML = `<div><p class="k">Eleven recipes, largest first</p><div class="list">${rows.map((r, i) =>
+    el.innerHTML = `<div><p class="k">${rows.length} recipes, largest first</p><div class="list">${rows.map((r, i) =>
       `<button type="button" data-i="${i}" aria-pressed="false"><span>${esc(r.name)}</span><span>${esc(r.params)}</span><b>${r.decode}</b></button>`).join('')}</div></div>
       <div class="card" aria-live="polite"><h3></h3><p class="sub"></p>
       <div class="m"><p><span>weights against the 12 GB card</span><b class="w"></b></p><div class="bar"><i class="t wt"></i><i class="card12"></i></div></div>

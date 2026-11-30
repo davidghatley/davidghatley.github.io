@@ -4,7 +4,7 @@
    adapted from dimensional-drawing by Enes Ozturk (MIT): https://github.com/enesozturk/dimensional-drawing.
    Copyright (c) 2026 Enes Ozturk. The measuring engine and the site's inks are this site's own. */
 (function () {
-  var REV = '3c2b225'; // build.py: git rev
+  var REV = '0c29b5a'; // build.py: git rev
   var NS = 'http://www.w3.org/2000/svg', root = document.documentElement;
   var LABEL_H = 12, CH = 6.6, PW = 1512, PH = 1046, PANEL = 640, PAD = 76, TB = 96, S2 = 738 / (944 + 152);
   var S = { on: false, dims: [], lazy: [], extras: [], held: [], vids: [] };
@@ -25,6 +25,7 @@
     ['.ro-cells', 'readout cells'], ['.lm-stats', 'stat pair'], ['.lm-pack', 'context bar'], ['.lab-line', 'lab link'], ['.about', 'about'], ['.ss-prose', 'prose'], ['.bg__body', 'bench'], ['.bg__fig', 'bench figure'],
     ['.bg__id', 'degree'], ['.bg', 'background'], ['.lc__head', 'card head'], ['.lc__foot', 'card foot'], ['.lc__fig', 'card figure'], ['.lc', 'card'], ['.cat__head', 'section head'], ['.lane__cards', 'card row'],
     ['.lane__note', 'section note'], ['.xgrid', 'experiment grid'], ['.board', 'board'], ['.lab-h1,.site-h1', 'H1'], ['.site-sub', 'subline'], ['.pnl', 'panel grid'], ['.panel', 'panel'], ['.site-foot', 'footer'],
+    ['.mw-r', 'model row'], ['.mw-nums', 'model figures'], ['.mw', 'model work'], ['.led-r', 'ledger row'], ['.led-grp', 'ledger group'], ['.led-top', 'ledger tally'], ['.led', 'measurements ledger'], ['.ev__list', 'evidence list'], ['.ev', 'evidence'],
     ['.dos__sheet', 'dossier notes'], ['.dos__work', 'dossier work'], ['.dos__id', 'dossier title'], ['.dos__fig', 'dossier figure'], ['.dos', 'dossier'], ['.case-deep', 'deep dive'], ['.hero', 'hero'], ['.tally', 'tally'], ['.pn', 'next and previous'],
     ['figure', 'figure'], ['p', 'paragraph'], ['ul,ol,dl', 'list'], ['section,article', 'section'], ['.glyph', 'glyph'], ['.ss-lockup__mark', 'mark']];
   function nameOf(e) { if (e.matches('.lc--x .lc__head')) return 'experiment head'; if (e.matches('.lc--x')) return 'experiment card'; for (var i = 0; i < NAMES.length; i++) if (e.matches(NAMES[i][0])) return NAMES[i][1]; return 'block'; }
